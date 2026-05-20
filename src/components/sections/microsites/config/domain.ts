@@ -53,11 +53,11 @@ export const PLAN_CAPABILITIES: Record<PlanId, PlanCapabilities> = {
     requiredPages: ['home'],
     optionalPages: ['detail', 'catalogue'],
     requiredSections: ['hero', 'products', 'catalogue', 'events', 'footer'],
-    optionalSections: ['video', 'cta', 'social'],
+    optionalSections: ['video', 'cta', 'social', 'popup'],
     supportsProductDetails: true,
     supportsStandaloneCataloguePage: false,
     supportsStandaloneAboutPage: false,
-    supportsPopupModal: false,
+    supportsPopupModal: true,
   },
   premium: {
     plan: 'premium',
