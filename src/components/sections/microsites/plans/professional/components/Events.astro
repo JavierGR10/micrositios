@@ -83,6 +83,8 @@ const singleColHeight = columns === 1 ? 'max-w-md mx-auto' : '';
                 style={eventCardStyle}
                 popovertarget="event-modal"
                 data-professional-event-card
+                data-track-click="evento"
+                data-track-name={`${event.title} - ${event.eventDate}`}
                 data-event-date={event.eventDate}
                 data-image={event.image}
                 data-flyer={event.flyer}
