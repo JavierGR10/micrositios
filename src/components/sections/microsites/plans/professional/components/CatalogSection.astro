@@ -113,7 +113,7 @@ const catalogSwitchStyle = [
     {
       items.length > 0 ? (
         <div class="professional-catalog-panel" data-catalog-panel="primary" data-active="true">
-          <CatalogGrid items={items} theme={theme} />
+          <CatalogGrid items={items} theme={theme} clickType="producto" />
         </div>
       ) : (
         <p class="max-w-350 mx-auto px-15 pb-10 text-center text-lg md:text-xl" style={emptyStateStyle}>
@@ -125,7 +125,7 @@ const catalogSwitchStyle = [
     {
       hasSecondaryPanel && secondaryItems && (
         <div class="professional-catalog-panel" data-catalog-panel="secondary" data-active="false" hidden>
-          <CatalogGrid items={secondaryItems} theme={theme} />
+          <CatalogGrid items={secondaryItems} theme={theme} clickType="servicio" />
         </div>
       )
     }
