@@ -9,9 +9,10 @@ import type {
 interface Props {
   items: ProfessionalServiceItem[];
   theme?: ProfessionalBrandTheme;
+  clickType: 'producto' | 'servicio';
 }
 
-const { items, theme } = Astro.props;
+const { items, theme, clickType } = Astro.props as Props;
 
 const headingFontFamily = theme?.typography?.headingFontFamily;
 const ctaFontFamily = theme?.typography?.ctaFontFamily;
@@ -78,6 +79,8 @@ const normalizedItems = items.map((item) => ({
         <a
           href={item.href ?? '#'}
           class="w-fit place-self-center my-8 px-15 py-1.5 font-bold cursor-pointer rounded-full transition-all duration-500 professional-service-card-cta"
+          data-track-click={clickType}
+          data-track-name={item.title}
           style={ctaStyle}
         >
           Ver más
