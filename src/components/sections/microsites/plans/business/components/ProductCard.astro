@@ -75,6 +75,8 @@ const ctaHoverBorderColor = productCardCtaTheme?.hoverBorderColor ?? ctaBorderCo
     <a
       href={href}
       class="product-cta product-card-cta mt-4 px-10 lg:px-15 py-2 font-bold font-Jakarta text-sm lg:text-base cursor-pointer rounded-[10px] self-end hover:shadow-lg will-change-transform"
+      data-track-click="producto"
+      data-track-name={titleProduct}
       style={`--business-product-cta-background: ${ctaBackground}; --business-product-cta-text-color: ${ctaTextColor}; --business-product-cta-hover-background: ${ctaHoverBackground}; --business-product-cta-hover-text-color: ${ctaHoverTextColor}; --business-product-cta-border-color: ${ctaBorderColor}; --business-product-cta-hover-border-color: ${ctaHoverBorderColor};`}
     >
       <span class="product-cta-label">{buttonText}</span>
