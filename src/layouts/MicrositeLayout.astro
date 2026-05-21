@@ -11,20 +11,64 @@ import 'swiper/css/parallax';
 import '../styles/global.css';
 import '@/components/sections/microsites/templates/styles-microwebsites.css';
 import WhatsApp from '@/components/sections/microsites/plans/components/WhatsApp.astro';
+import { getActiveBrands, getBrandBySlug } from '@/components/sections/microsites/config/brands';
 import BaseHead from './BaseHead.astro';
 
-const { pathname } = Astro.url;
+const { pathname, href } = Astro.url;
 const {
   title = 'CVA - Mayorista de Tecnología',
   description = 'Grupo CVA es uno de los mayoristas de tecnología mas importante de México, comercializamos y damos asesoría en marcas para desarrollar proyectos de tecnología desde equipos de computo hasta infraestructura y más. Apoyamos el desarrollo de su negocio con atención personalizada, apoyo financiero y red logistica.',
   favicon = '/favicon.png',
   whatsappUrl,
 } = Astro.props;
+
+const GTM_ID = 'GTM-TRNC7NP7';
+
+const pathSegments = pathname.split('/').filter(Boolean);
+const activeBrandSlugs = new Set(getActiveBrands().map((brand) => brand.slug));
+const brandSegmentIndex = pathSegments.findIndex((segment) => activeBrandSlugs.has(segment));
+const brandSlug = brandSegmentIndex >= 0 ? pathSegments[brandSegmentIndex] : undefined;
+const brandEntry = brandSlug ? getBrandBySlug(brandSlug) : undefined;
+const pageSegment = brandSegmentIndex >= 0 ? pathSegments[brandSegmentIndex + 1] : undefined;
+
+const pageType = (() => {
+  if (brandSegmentIndex < 0) return 'inicio';
+  if (!pageSegment) return 'inicio';
+  if (pageSegment === 'nosotros') return 'nosotros';
+  if (pageSegment === 'productos') return 'productos';
+  return 'detalle';
+})();
+
+const analyticsBrand = brandEntry?.slug ?? 'generic';
+const analyticsPlan = brandEntry?.plan ?? 'none';
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
+    <script is:inline define:vars={{ analyticsBrand, analyticsPlan, pageType, pathname, href }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'microsite_context',
+        brand: analyticsBrand,
+        plan: analyticsPlan,
+        page_type: pageType,
+        page_path: pathname,
+        page_location: href,
+      });
+    </script>
+    <script is:inline define:vars={{ GTM_ID }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', GTM_ID);
+    </script>
     <BaseHead
       title={title}
       description={description}
@@ -63,6 +107,14 @@ const {
   </head>
 
   <body>
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
     <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
 
     <main class="relative min-h-[80dvh]">
