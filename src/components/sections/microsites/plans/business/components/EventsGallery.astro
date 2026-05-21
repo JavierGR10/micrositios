@@ -40,6 +40,8 @@ const modalTitleId = 'business-event-modal-title';
                 class="business-event-card group relative overflow-hidden rounded-lg cursor-pointer aspect-video"
                 popovertarget={modalId}
                 data-business-event-card
+                data-track-click="evento"
+                data-track-name={event.title}
                 data-event-date={event.eventDate}
                 data-image={event.image}
                 data-flyer={event.flyer}
