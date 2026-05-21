@@ -55,7 +55,7 @@ const closeStyle = `background: ${theme?.closeBackground ?? 'rgba(0, 0, 0, 0.45)
       </svg>
     </button>
 
-    <a href={popupModal.href}>
+    <a href={popupModal.href} data-track-click="popup" data-track-name={popupModal.alt}>
       <img src={popupModal.image} alt={popupModal.alt} class="h-full w-full object-cover" loading="lazy" />
     </a>
   </div>
