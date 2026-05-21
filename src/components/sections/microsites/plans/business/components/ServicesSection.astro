@@ -57,6 +57,8 @@ const sectionStyle = `--business-services-panel-background: ${theme?.panelBackgr
                 <a
                   href={item.href}
                   class="business-service-card-cta mt-6 inline-flex w-fit items-center justify-center rounded-xl px-6 py-2.5 text-sm font-bold transition lg:text-base"
+                  data-track-click="servicio"
+                  data-track-name={item.title}
                 >
                   {item.ctaLabel ?? services.cardButtonText ?? 'Conocer servicio'}
                 </a>
@@ -106,6 +108,8 @@ const sectionStyle = `--business-services-panel-background: ${theme?.panelBackgr
                       <a
                         href={item.href}
                         class="business-service-card-cta mt-6 inline-flex w-fit items-center justify-center rounded-xl px-6 py-2.5 text-sm font-bold transition lg:text-base"
+                        data-track-click="servicio"
+                        data-track-name={item.title}
                       >
                         {item.ctaLabel ?? services.cardButtonText ?? 'Conocer servicio'}
                       </a>
