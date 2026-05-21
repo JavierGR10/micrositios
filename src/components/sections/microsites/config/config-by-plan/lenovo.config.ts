@@ -189,10 +189,12 @@ export const lenovoConfig = withBasePathConfig({
         buttonHref: '/micrositios/lenovo/legion',
       },
       {
+        title: 'Banner 02 Lenovo',
         type: 'image-background',
         backgroundImage: BannerFeatured2.src,
       },
       {
+        title: 'Banner 03 Lenovo',
         type: 'image-background',
         backgroundImage: BannerFeatured3.src,
       },
