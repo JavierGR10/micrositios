@@ -28,6 +28,8 @@ const resolvedBanners = banners.map((banner) => ({
           <div
             class="hidden duration-700 ease-in-out"
             data-carousel-item
+            data-track-click="banner"
+            data-track-name={banner.alt}
             style={`background-color: ${slideBackgroundColor};`}
           >
             {banner.imageSources && (
