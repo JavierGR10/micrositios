@@ -618,7 +618,7 @@ export const dellConfig = withBasePathConfig({
   popupModal: {
     enabled: true,
     image: BannerPopup.src,
-    alt: 'Promoción Dell',
+    alt: 'Promoción Dell 2026',
     href: '/micrositios/dell/productos',
   },
 } satisfies PremiumMicrositeConfig);
