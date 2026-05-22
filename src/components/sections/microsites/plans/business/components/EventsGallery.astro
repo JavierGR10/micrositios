@@ -41,7 +41,7 @@ const modalTitleId = 'business-event-modal-title';
                 popovertarget={modalId}
                 data-business-event-card
                 data-track-click="evento"
-                data-track-name={event.title}
+                data-track-name={`${event.title} - ${event.eventDate}`}
                 data-event-date={event.eventDate}
                 data-image={event.image}
                 data-flyer={event.flyer}
