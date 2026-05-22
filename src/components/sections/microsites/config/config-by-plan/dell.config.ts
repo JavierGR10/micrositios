@@ -234,6 +234,7 @@ export const dellConfig = withBasePathConfig({
             image: Banner1.src,
           },
         },
+        title: 'Notebook Dell Dc15250 15.6 Ci7\n16 Gb Ram 1tb Ssd W11 Silver',
         subtitle: 'Plateado',
         buttonText: 'Descubre todo su potencial',
         buttonHref: '/micrositios/dell/productos',
