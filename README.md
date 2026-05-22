@@ -5,6 +5,7 @@ Repositorio Astro 6 para micrositios dinámicos por marca y por plan, con render
 ---
 
 ## 📖 Tabla de Contenidos
+
 1. [Resumen del Proyecto](#resumen-del-proyecto)
 2. [Arquitectura del Sistema (4 Capas)](#arquitectura-del-sistema-4-capas)
 3. [Matriz de Capacidades por Plan](#matriz-de-capacidades-por-plan)
@@ -20,7 +21,7 @@ Repositorio Astro 6 para micrositios dinámicos por marca y por plan, con render
 
 ## 🛠️ Resumen del Proyecto
 
-Este proyecto está construido sobre **Astro 6**, **React 19**, **Tailwind CSS 4**, **GSAP**, y **Lenis** (para scroll suave). Su objetivo principal es permitir la creación y publicación rápida de micrositios promocionales y corporativos para diferentes marcas aliadas de Grupo CVA. 
+Este proyecto está construido sobre **Astro 6**, **React 19**, **Tailwind CSS 4**, **GSAP**, y **Lenis** (para scroll suave). Su objetivo principal es permitir la creación y publicación rápida de micrositios promocionales y corporativos para diferentes marcas aliadas de Grupo CVA.
 
 En lugar de crear páginas `.astro` complejas y duplicar código por cada marca, el sistema es **Config-driven** (dirigido por configuración). Las marcas heredan la estructura visual y lógica de uno de los tres planes disponibles (`professional`, `business`, o `premium`), y toda su información, colores, e imágenes se resuelven a través de archivos de datos declarativos.
 
@@ -48,16 +49,16 @@ graph TD
 
 El repositorio soporta oficialmente tres planes. A continuación, se detalla qué características y páginas tiene habilitadas cada uno:
 
-| Característica / Capacidad | `professional` | `business` | `premium` |
-| :--- | :---: | :---: | :---: |
-| **Páginas Obligatorias** | `home` | `home` | `home` |
-| **Páginas Opcionales** | `detail` | `detail`, `catalogue` | `detail`, `products`, `about`, `catalogue`, `landing` |
-| **Secciones Obligatorias** | `hero`, `services`, `events`, `footer` | `hero`, `products`, `catalogue`, `events`, `footer` | `hero`, `products`, `services`, `catalogue`, `events`, `footer` |
-| **Secciones Opcionales** | Ninguna | `popup`, `video`, `cta`, `social` | `popup`, `video`, `cta`, `social`, `about` |
-| **Detalle de Producto (`productDetails`)** | Sí | Sí | Sí |
-| **Página "Nosotros" dedicada** | No | No | Sí |
-| **Página "Productos" dedicada** | No | No | Sí |
-| **Popup Promocional** | No | Sí | Sí |
+| Característica / Capacidad                 |             `professional`             |                     `business`                      |                            `premium`                            |
+| :----------------------------------------- | :------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------------------: |
+| **Páginas Obligatorias**                   |                 `home`                 |                       `home`                        |                             `home`                              |
+| **Páginas Opcionales**                     |                `detail`                |                `detail`, `catalogue`                |           `detail`, `products`, `about`, `catalogue`            |
+| **Secciones Obligatorias**                 | `hero`, `services`, `events`, `footer` | `hero`, `products`, `catalogue`, `events`, `footer` | `hero`, `products`, `services`, `catalogue`, `events`, `footer` |
+| **Secciones Opcionales**                   |                Ninguna                 |          `popup`, `video`, `cta`, `social`          |           `popup`, `video`, `cta`, `social`, `about`            |
+| **Detalle de Producto (`productDetails`)** |                   Sí                   |                         Sí                          |                               Sí                                |
+| **Página "Nosotros" dedicada**             |                   No                   |                         Sí                          |                               Sí                                |
+| **Página "Productos" dedicada**            |                   No                   |                         No                          |                               Sí                                |
+| **Popup Promocional**                      |                   No                   |                         Sí                          |                               Sí                                |
 
 ---
 
@@ -92,13 +93,17 @@ src/
 Para integrar una nueva marca o modificar una existente, sigue estrictamente este orden:
 
 ### Paso 1: Subir e Importar Assets
+
 Sube los recursos gráficos en `src/assets/microsites/{marca}/` respetando las reglas de la [Convención de Nomenclatura de Assets](src/assets/microsites/ASSETS_NAMING_CONVENTION.md).
+
 - Los logos deben ir en `logos/`.
 - Las imágenes del home en `index/`.
 - Las imágenes de productos en `details/{producto}/`.
 
 ### Paso 2: Crear el Archivo de Configuración
+
 Crea un archivo `{marca}.config.ts` dentro de `src/components/sections/microsites/config/config-by-plan/` exportando la configuración correspondiente. Ejemplo para un plan Business:
+
 ```typescript
 import type { BusinessMicrositeConfig } from '@/components/sections/microsites/plans/business/types';
 import { withBasePathConfig } from '@/components/sections/microsites/config/path-utils';
@@ -117,8 +122,10 @@ export const miMarcaConfig = withBasePathConfig({
 ```
 
 ### Paso 3: Registrar la Marca en el Índice Central
+
 1. Abre `src/components/sections/microsites/config/brand-configs.ts`, importa el nuevo archivo de configuración y regístrala en el objeto `BRAND_CONFIGS`.
 2. Abre `src/components/sections/microsites/config/brands.ts` y añade la marca en `BRAND_REGISTRY` especificando sus páginas habilitadas:
+
 ```typescript
 mi-marca: {
   slug: 'mi-marca',
@@ -132,7 +139,9 @@ mi-marca: {
 ```
 
 ### Paso 4: Crear los Archivos de Ruta (Astro Wrappers)
+
 Crea la carpeta de rutas física `src/pages/micrositios/{marca}/`. Los archivos de ruta deben ser sumamente delgados y simplemente importar y envolver el renderer del plan correspondiente:
+
 - **`index.astro` (Home de la Marca)**:
   ```astro
   ---
@@ -142,6 +151,7 @@ Crea la carpeta de rutas física `src/pages/micrositios/{marca}/`. Los archivos 
   <BusinessPlan config={miMarcaConfig} />
   ```
 - **`[details].astro` (Detalles de Producto Dinámicos)**:
+
   ```astro
   ---
   import { getBrandDetailStaticPaths } from '@/components/sections/microsites/config/brand-configs';
@@ -157,14 +167,16 @@ Crea la carpeta de rutas física `src/pages/micrositios/{marca}/`. Los archivos 
   ```
 
 ### Paso 5: Validar el Build
+
 Ejecuta `npm run build` para asegurar la correcta compilación de todas las páginas estáticas del micrositio.
 
 ---
 
 ## 🔗 Manejo de Rutas Dinámicas (Detalles de Producto)
 
-Las páginas de detalles de producto se generan dinámicamente utilizando `getStaticPaths` de Astro. 
+Las páginas de detalles de producto se generan dinámicamente utilizando `getStaticPaths` de Astro.
 El helper `getBrandDetailStaticPaths(slug)` en `brand-configs.ts` lee la configuración de la marca, valida que la página `detail` esté habilitada en `enabledPages` dentro del registro central, y extrae los slugs de productos desde:
+
 1. La raíz de la configuración (`config.productDetails`).
 2. O bien desde el nodo de secciones (`config.sections.productDetails`).
 
@@ -178,6 +190,7 @@ Para evitar estilos fijos o clases de maquetación acopladas en los componentes 
 
 Cada archivo `.config.ts` declara colores de marca (`primaryColor`, `accentColor`, etc.) y tokens específicos para componentes como product cards, carousels, botones y popups en su sección `branding.theme`.
 En tiempo de ejecución:
+
 1. El renderizador lee estos tokens.
 2. Genera variables CSS dinámicas (por ejemplo, en `PremiumPlan.astro` mediante `resolvePremiumTheme` o en `BusinessPlan.astro` mediante inyección directa en el wrapper).
 3. Los estilos se aplican en cascada en los componentes utilizando clases Tailwind o propiedades CSS estándar (ej. `var(--premium-primary-color)`).
@@ -330,17 +343,18 @@ Para heroes tipo `image-background`, la variante responsive se declara con `resp
 
 ## 🏃 Runbook de Comandos y Validación
 
-Ejecuta los comandos desde la raíz del proyecto. 
+Ejecuta los comandos desde la raíz del proyecto.
 
-| Comando | Descripción |
-| :--- | :--- |
-| `npm install` | Instala dependencias |
-| `npm run dev` | Levanta el entorno local en `http://localhost:4321/planes/` |
-| `npm run build` | Genera el build de producción en `dist/` |
-| `npm run preview` | Sirve de forma local el build estático generado |
+| Comando           | Descripción                                                 |
+| :---------------- | :---------------------------------------------------------- |
+| `npm install`     | Instala dependencias                                        |
+| `npm run dev`     | Levanta el entorno local en `http://localhost:4321/planes/` |
+| `npm run build`   | Genera el build de producción en `dist/`                    |
+| `npm run preview` | Sirve de forma local el build estático generado             |
 
 > [!NOTE]
 > En terminales Windows con políticas de ejecución restrictivas de PowerShell, puedes omitir la restricción de scripts utilizando:
+>
 > ```powershell
 > powershell -ExecutionPolicy Bypass -Command "npm run build"
 > ```
@@ -356,4 +370,5 @@ Aunque el proyecto ya está completamente extraído y operando de manera modular
 3. **Migración Completa de Estilos Fijos a Tokens**: Culminar la transición de todos los estilos fijos en layouts, overlays y modales hacia tokens semánticos definidos en `branding.theme` para evitar overrides mediante clases utilitarias CSS/Tailwind directas.
 
 ---
+
 _Última actualización: Mayo 2026_
