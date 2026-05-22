@@ -10,7 +10,7 @@ import type {
   MicrositePlanTheme,
   MicrositeResponsiveImage,
   MicrositeVideoSectionConfig,
-} from '../../config/shared.types';
+} from '@/microsites/config/shared.types';
 
 export interface HeroWithSlider {
   type: 'with-slider';
