@@ -1,6 +1,10 @@
 ---
-import '../../components/event-modal.css';
-import { filterActiveEvents, getEventDateParts, getEventMeta } from '../../components/events-utils';
+import EventModal from '@/components/sections/microsites/plans/components/event-modal/EventModal.astro';
+import {
+  filterActiveEvents,
+  getEventDateParts,
+  getEventMeta,
+} from '@/components/sections/microsites/plans/components/event-modal/events-utils';
 import SectionTitle from '../../components/SectionTitle.astro';
 import type { BusinessEventsSectionConfig } from '../types';
 
@@ -13,8 +17,6 @@ const { events, primaryColor } = Astro.props as Props;
 const visibleEvents = filterActiveEvents(events.items);
 
 const modalId = 'business-event-modal';
-const modalImageId = 'business-event-modal-image';
-const modalTitleId = 'business-event-modal-title';
 ---
 
 <section class="events-section">
@@ -97,33 +99,7 @@ const modalTitleId = 'business-event-modal-title';
     </p>
   </div>
 
-  <div id={modalId} popover class="business-event-modal event-modal-base">
-    <figure class="relative grid place-items-center">
-      <a target="_blank" rel="noopener noreferrer" class="business-event-modal__link">
-        <img
-          id={modalImageId}
-          src=""
-          alt=""
-          class="max-h-[90vh] max-w-[90vw] rounded-2xl object-contain business-event-modal__image event-modal-image"
-        />
-      </a>
-
-      <figcaption
-        id={modalTitleId}
-        class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-sm font-bold backdrop-blur business-event-modal__title event-modal-title"
-      >
-      </figcaption>
-
-      <button
-        popovertarget={modalId}
-        popovertargetaction="hide"
-        aria-label="Cerrar"
-        class="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-sm business-event-modal__close event-modal-close backdrop-blur ease-in-out duration-300 cursor-pointer"
-      >
-        ✕
-      </button>
-    </figure>
-  </div>
+  <EventModal modalId={modalId} cardSelector="[data-business-event-card]" />
 </section>
 
 <style>
@@ -146,16 +122,7 @@ const modalTitleId = 'business-event-modal-title';
 </style>
 
 <script>
-  import { setupEventModal } from '../../components/event-modal';
-  import { setupEventVisibility } from '../../components/events-utils';
-
-  setupEventModal({
-    modalId: 'business-event-modal',
-    imageId: 'business-event-modal-image',
-    titleId: 'business-event-modal-title',
-    cardSelector: '[data-business-event-card]',
-    linkSelector: '.business-event-modal__link',
-  });
+  import { setupEventVisibility } from '@/components/sections/microsites/plans/components/event-modal/events-utils';
 
   setupEventVisibility({
     cardSelector: '[data-business-event-card]',

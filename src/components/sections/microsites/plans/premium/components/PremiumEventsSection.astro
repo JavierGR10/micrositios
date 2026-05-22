@@ -1,10 +1,10 @@
 ---
-import '../../components/event-modal.css';
+import EventModal from '@/components/sections/microsites/plans/components/event-modal/EventModal.astro';
 import {
   filterActiveEvents,
   getEventDateParts,
   getEventMeta,
-} from '@/components/sections/microsites/plans/components/events-utils';
+} from '@/components/sections/microsites/plans/components/event-modal/events-utils';
 import PremiumSectionTitle from './PremiumSectionTitle.astro';
 import type { PremiumEventsSectionConfig } from '../types';
 
@@ -15,8 +15,6 @@ interface Props {
 const { events } = Astro.props as Props;
 const visibleEvents = filterActiveEvents(events.items);
 const modalId = 'premium-event-modal';
-const modalImageId = 'premium-event-modal-image';
-const modalTitleId = 'premium-event-modal-title';
 const imageHrefPattern = /\.(avif|gif|jpe?g|png|webp|svg)(\?.*)?$/i;
 ---
 
@@ -96,33 +94,7 @@ const imageHrefPattern = /\.(avif|gif|jpe?g|png|webp|svg)(\?.*)?$/i;
     }
   </div>
 
-  <div id={modalId} popover class="premium-event-modal event-modal-base">
-    <figure class="relative grid place-items-center">
-      <a target="_blank" rel="noopener noreferrer" class="premium-event-modal__link">
-        <img
-          id={modalImageId}
-          src=""
-          alt=""
-          class="max-h-[90vh] max-w-[90vw] rounded-2xl object-contain premium-event-modal__image event-modal-image"
-        />
-      </a>
-
-      <figcaption
-        id={modalTitleId}
-        class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-sm font-bold backdrop-blur premium-event-modal__title event-modal-title"
-      >
-      </figcaption>
-
-      <button
-        popovertarget={modalId}
-        popovertargetaction="hide"
-        aria-label="Cerrar"
-        class="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-sm premium-event-modal__close event-modal-close backdrop-blur ease-in-out duration-300 cursor-pointer"
-      >
-        ✕
-      </button>
-    </figure>
-  </div>
+  <EventModal modalId={modalId} cardSelector="[data-premium-event-card]" />
 </section>
 
 <style>
@@ -235,16 +207,7 @@ const imageHrefPattern = /\.(avif|gif|jpe?g|png|webp|svg)(\?.*)?$/i;
 </style>
 
 <script>
-  import { setupEventModal } from '@/components/sections/microsites/plans/components/event-modal';
-  import { setupEventVisibility } from '@/components/sections/microsites/plans/components/events-utils';
-
-  setupEventModal({
-    modalId: 'premium-event-modal',
-    imageId: 'premium-event-modal-image',
-    titleId: 'premium-event-modal-title',
-    cardSelector: '[data-premium-event-card]',
-    linkSelector: '.premium-event-modal__link',
-  });
+  import { setupEventVisibility } from '@/components/sections/microsites/plans/components/event-modal/events-utils';
 
   setupEventVisibility({
     cardSelector: '[data-premium-event-card]',

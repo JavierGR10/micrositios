@@ -1,6 +1,10 @@
 ---
-import '../../components/event-modal.css';
-import { filterActiveEvents, getEventDateParts, getEventMeta } from '../../components/events-utils';
+import EventModal from '@/components/sections/microsites/plans/components/event-modal/EventModal.astro';
+import {
+  filterActiveEvents,
+  getEventDateParts,
+  getEventMeta,
+} from '@/components/sections/microsites/plans/components/event-modal/events-utils';
 import type { ProfessionalBrandTheme, ProfessionalEventItem } from '../types/professional';
 import Title from './Title.astro';
 
@@ -39,18 +43,22 @@ const modalTitleStyle = headingFontFamily ? `font-family: ${headingFontFamily};`
 const visibleItems = filterActiveEvents(items);
 
 // columnas dinámicas (máx 4)
-const columns = Math.min(Math.max(visibleItems.length, 1), 4);
-
+const totalItems = visibleItems.length;
+const effectiveColumns = totalItems >= 4 ? 4 : Math.max(totalItems, 1);
 // Tailwind NO acepta clases dinámicas
 const gridColsClass: Record<number, string> = {
   1: 'grid-cols-1',
   2: 'grid-cols-2',
-  3: 'sm:grid-cols-3',
+  3: 'grid-cols-3 ',
   4: 'min-[480px]:grid-cols-2 md:grid-cols-4',
 };
 
-// altura cuando solo hay 1 columna
-const singleColHeight = columns === 1 ? 'max-w-md mx-auto' : '';
+const gridClass = gridColsClass[effectiveColumns];
+
+// ancho max cuando solo hay 1 columna
+const widthClass = effectiveColumns === 1 ? 'max-w-md' : 'max-w-350';
+const roundedClass = totalItems <= 4 ? 'rounded-3xl' : '';
+const roundedCard = totalItems >= 4 ? 'max-md:rounded-2xl rounded-3xl' : ' rounded-3xl';
 ---
 
 <section class="w-full pb-10 scrolling-section" style={sectionStyle}>
@@ -60,26 +68,21 @@ const singleColHeight = columns === 1 ? 'max-w-md mx-auto' : '';
   </div>
 
   <!-- Grid -->
-  <section id="events" class={`mx-auto px-15 max-w-350 ${singleColHeight}`}>
-    <div class={`grid overflow-hidden  max-md:gap-4 ${gridColsClass[columns]}`}>
-      {
-        visibleItems.length > 0 ? (
-          visibleItems.map((event, idx) => {
-            const isFirst = idx === 0;
-            const isLast = idx === visibleItems.length - 1 || idx === columns - 1;
+  <section id="events" class={`mx-auto px-15 ${widthClass}`}>
+    {
+      totalItems > 0 ? (
+        <div class={`grid overflow-hidden max-md:gap-4 md:gap-0 ${gridClass} ${roundedClass}`}>
+          {visibleItems.map((event, idx) => {
             const { day, month } = getEventDateParts(event.eventDate);
             const meta = getEventMeta(event);
 
-            let roundedClass = '';
-            if (isFirst) roundedClass += ' md:rounded-l-3xl';
-            if (isLast) roundedClass += ' md:rounded-r-3xl';
             return (
               <button
                 class={`
                   professional-event-card
-            group relative aspect-square cursor-pointer overflow-hidden 
-            ${roundedClass} max-md:rounded-2xl
-          `}
+                  group 
+                  relative cursor-pointer overflow-hidden h-80  ${roundedCard}
+                `}
                 style={eventCardStyle}
                 popovertarget="event-modal"
                 data-professional-event-card
@@ -101,27 +104,18 @@ const singleColHeight = columns === 1 ? 'max-w-md mx-auto' : '';
                 <img
                   src={event.image}
                   alt={`Imagen del evento: ${event.title}`}
-                  class="
-              h-full w-full object-cover
-              transition-transform duration-300
-              group-hover:scale-105
-            "
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
 
                 <div
-                  class="
-              absolute inset-0 flex items-end professional-event-card-overlay
-              transition-colors duration-300
-            "
+                  class="absolute inset-0 flex items-end professional-event-card-overlay
+                          transition-colors duration-300
+                        "
                 >
                   <div
-                    class="
-                w-full p-4 text-center text-sm md:text-base
-                font-bold professional-event-card-title
-                translate-y-full transition-transform duration-300
-                group-hover:translate-y-0
-              "
+                    class="w-full p-4 text-center text-sm md:text-base font-bold professional-event-card-title translate-y-full transition-transform duration-300
+                group-hover:translate-y-0"
                   >
                     <p>{event.title}</p>
                     {meta.length > 0 && (
@@ -133,68 +127,17 @@ const singleColHeight = columns === 1 ? 'max-w-md mx-auto' : '';
                 </div>
               </button>
             );
-          })
-        ) : (
-          <p
-            class="col-span-full text-center text-lg md:text-xl"
-            data-professional-events-empty
-            style={emptyStateStyle}
-          >
-            No hay eventos disponibles en este momento.
-          </p>
-        )
-      }
-    </div>
-
-    {
-      visibleItems.length > 0 && (
-        <p
-          class="col-span-full hidden text-center text-lg md:text-xl"
-          data-professional-events-empty
-          style={emptyStateStyle}
-        >
+          })}
+        </div>
+      ) : (
+        <p class="text-center text-lg md:text-2xl" data-professional-events-empty style={emptyStateStyle}>
           No hay eventos disponibles en este momento.
         </p>
       )
     }
   </section>
 
-  <div id="event-modal" popover class="popover-modal event-modal-base">
-    <figure class="relative grid place-items-center">
-      <a target="_blank" rel="noopener noreferrer" class="event-modal-link">
-        <img
-          id="event-modal-image"
-          src=""
-          alt=""
-          class="max-h-[90vh] max-w-[90vw] rounded-2xl object-contain event-modal-image"
-        />
-      </a>
-
-      <figcaption
-        id="event-modal-title"
-        class="absolute bottom-4 left-1/2 -translate-x-1/2
-          rounded-full px-4 py-1
-          text-sm font-bold
-          backdrop-blur event-modal-title"
-        style={modalTitleStyle}
-      >
-      </figcaption>
-
-      <button
-        popovertarget="event-modal"
-        popovertargetaction="hide"
-        aria-label="Cerrar"
-        class="absolute right-3 top-3
-          grid h-8 w-8 place-items-center
-          rounded-full text-sm professional-event-modal-close event-modal-close
-          backdrop-blur
-          ease-in-out duration-300
-          cursor-pointer"
-      >
-        ✕
-      </button>
-    </figure>
-  </div>
+  <EventModal modalId="event-modal" cardSelector="[data-professional-event-card]" titleStyle={modalTitleStyle} />
 </section>
 
 <style>
@@ -222,16 +165,7 @@ const singleColHeight = columns === 1 ? 'max-w-md mx-auto' : '';
 </style>
 
 <script>
-  import { setupEventModal } from '../../components/event-modal';
-  import { setupEventVisibility } from '../../components/events-utils';
-
-  setupEventModal({
-    modalId: 'event-modal',
-    imageId: 'event-modal-image',
-    titleId: 'event-modal-title',
-    cardSelector: '[data-image]',
-    linkSelector: '.event-modal-link',
-  });
+  import { setupEventVisibility } from '@/components/sections/microsites/plans/components/event-modal/events-utils';
 
   setupEventVisibility({
     cardSelector: '[data-professional-event-card]',
