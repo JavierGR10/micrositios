@@ -95,7 +95,7 @@ function Product({ index, titleProduct, description, subtitleProduct, href, imag
     <motion.div
       variants={itemVariants}
       onMouseEnter={() => onHover(index)}
-      className="relative flex w-full cursor-pointer flex-col gap-3 overflow-hidden rounded-3xl backdrop-blur-xs
+      className="relative flex w-full flex-col gap-3 overflow-hidden rounded-3xl backdrop-blur-xs
         border bg-[linear-gradient(to_bottom,transparent_0%,#1f242d33_20%,#1f242d66_40%,#1f242d99_60%,#111111cc_80%,#010101_100%)]
         px-5 py-6 text-white/85
         md:flex-row md:items-center md:justify-between md:gap-0
@@ -125,8 +125,10 @@ function Product({ index, titleProduct, description, subtitleProduct, href, imag
       {detailHref && (
         <a
           href={detailHref}
+          data-track-click="producto"
+          data-track-name={titleProduct}
           className="group relative z-1 shrink-0 self-start overflow-hidden rounded-full border border-white
-            px-6 py-2 text-center text-sm font-extrabold
+            px-6 py-2 text-center text-sm font-extrabold cursor-pointer
             before:absolute before:inset-0 before:origin-left before:scale-x-0 before:bg-white before:content-['']
             before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
             hover:before:scale-x-100 md:self-auto"
