@@ -135,6 +135,7 @@ export interface PremiumHeroWithSlider {
   gradient: string;
   title: string;
   titleHtml?: string;
+  alt?: string;
   subtitle: string;
   subtitleHtml?: string;
   banners: PremiumHeroSliderBanner[];
@@ -151,6 +152,7 @@ export interface PremiumHeroSimple {
   subtitleHtml?: string;
   description?: string;
   descriptionHtml?: string;
+  alt?: string;
   image?: string;
   responsiveImage?: MicrositeResponsiveImage;
   buttonText?: string;
@@ -166,6 +168,7 @@ export interface PremiumHeroImageBackground {
   responsiveBackgroundImage?: MicrositeResponsiveImage;
   title?: string;
   titleHtml?: string;
+  alt?: string;
   subtitle?: string;
   subtitleHtml?: string;
   description?: string;

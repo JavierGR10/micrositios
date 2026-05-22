@@ -16,6 +16,7 @@ export interface HeroWithSlider {
   type: 'with-slider';
   gradient: string;
   title: string;
+  alt?: string;
   subtitle: string;
   banners: HeroSliderBanner[];
   buttonText: string;
@@ -26,6 +27,7 @@ export interface HeroSliderBanner {
   name: string;
   subtitle: string;
   image: string;
+  alt?: string;
   responsiveImage?: MicrositeResponsiveImage;
 }
 
@@ -34,6 +36,7 @@ export interface HeroImageBackground {
   backgroundImage: string;
   responsiveBackgroundImage?: MicrositeResponsiveImage;
   title?: string;
+  alt?: string;
   subtitle?: string;
   description?: string;
   buttonText?: string;
