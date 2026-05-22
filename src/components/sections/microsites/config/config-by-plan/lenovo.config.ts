@@ -325,7 +325,7 @@ export const lenovoConfig = withBasePathConfig({
           title: 'Protección de ThinkShield',
           description:
             'Lenovo ThinkShield ofrece a las empresas un marco de ciberseguridad integral, lo que garantiza la integridad de la cadena de suministro.',
-          // href: '/micrositios/lenovo#contacto',
+          href: '/micrositios/lenovo',
         },
         {
           image: Service2.src,
