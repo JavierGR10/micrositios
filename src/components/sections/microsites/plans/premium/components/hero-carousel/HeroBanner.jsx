@@ -37,6 +37,8 @@ function HeroBanner({ hero, theme, rounded, isActive }) {
   const roundedClass = rounded ? 'rounded-2xl md:rounded-3xl' : '';
   const buttonClass =
     'cursor-pointer w-1/2 sm:max-w-[280px] transition-colors duration-500 py-2 px-3 font-extrabold text-sm lg:text-base text-center border';
+  const bannerTrackName = hero.title ?? hero.subtitle ?? 'banner principal';
+  const bannerCtaTrackName = hero.buttonText ?? bannerTrackName;
   const titleClass = 'text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold';
   const subtitleClass = 'mb-4 md:mb-5 font-bold text-xs sm:text-sm lg:text-base';
   const imageBackgroundTitleClass = 'max-w-xl text-xl md:text-2xl lg:text-3xl font-extrabold';
@@ -111,6 +113,8 @@ function HeroBanner({ hero, theme, rounded, isActive }) {
       style={style}
       onMouseOver={onMouseOver}
       onMouseOut={onMouseOut}
+      data-track-click="banner_cta"
+      data-track-name={bannerCtaTrackName}
       variants={heroVariants.cta}
     >
       {children}
@@ -122,6 +126,8 @@ function HeroBanner({ hero, theme, rounded, isActive }) {
       <motion.section
         className={`hero-banner relative w-full ${roundedClass} py-6 md:py-0 min-h-75 md:min-h-100 xl:min-h-125 flex flex-col md:flex-row items-center justify-between gap-5 md:gap-10`}
         style={heroBackgroundStyle}
+        data-track-click="banner"
+        data-track-name={bannerTrackName}
         initial={shouldAnimateSectionIntro ? 'inactive' : false}
         animate={shouldAnimateSectionIntro ? 'active' : undefined}
         variants={heroVariants.section}
@@ -167,6 +173,8 @@ function HeroBanner({ hero, theme, rounded, isActive }) {
       <motion.section
         className={`hero-banner relative w-full ${roundedClass} py-6 md:py-10 min-h-75 md:min-h-100 xl:min-h-125 flex flex-col md:flex-row items-center justify-between gap-5 md:gap-10 px-5 md:px-15`}
         style={heroBackgroundStyle}
+        data-track-click="banner"
+        data-track-name={bannerTrackName}
         initial={shouldAnimateSectionIntro ? 'inactive' : false}
         animate={shouldAnimateSectionIntro ? 'active' : undefined}
         variants={heroVariants.section}
@@ -225,6 +233,8 @@ function HeroBanner({ hero, theme, rounded, isActive }) {
     return (
       <motion.section
         className={`hero-banner relative w-full ${roundedClass} min-h-75 md:min-h-100 xl:h-125 flex items-center overflow-hidden`}
+        data-track-click="banner"
+        data-track-name={bannerTrackName}
         initial={shouldAnimateSectionIntro ? 'inactive' : false}
         animate={shouldAnimateSectionIntro ? 'active' : undefined}
         variants={heroVariants.section}
