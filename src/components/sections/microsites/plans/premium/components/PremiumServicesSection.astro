@@ -40,6 +40,8 @@ const { services, cardButtonText } = Astro.props as Props;
                   label={cardButtonText}
                   variant="wave-outline"
                   class="px-8 py-2 mb-2 text-sm lg:text-[15px]"
+                  trackClick="servicio"
+                  trackName={item.title}
                 />
               </div>
             </div>

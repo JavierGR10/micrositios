@@ -43,6 +43,8 @@ const imageHrefPattern = /\.(avif|gif|jpe?g|png|webp|svg)(\?.*)?$/i;
                 class="event-item cursor-pointer premium-event-card group text-lg lg:text-xl font-bold transition-all duration-400 rounded-lg px-5 py-6 w-75 sm:w-87.5 h-29.25 flex items-center gap-4 text-left"
                 popovertarget={modalId}
                 data-premium-event-card
+                data-track-click="evento"
+                data-track-name={`${event.title} - ${event.eventDate}`}
                 data-event-date={event.eventDate}
                 data-image={event.image}
                 data-flyer={modalFlyer}
