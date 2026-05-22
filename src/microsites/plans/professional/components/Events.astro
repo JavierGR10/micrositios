@@ -1,0 +1,174 @@
+---
+import EventModal from '@/microsites/components/event-modal/EventModal.astro';
+import {
+  filterActiveEvents,
+  getEventDateParts,
+  getEventMeta,
+} from '@/microsites/components/event-modal/events-utils';
+import type { ProfessionalBrandTheme, ProfessionalEventItem } from '../types/professional';
+import Title from './Title.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  items: ProfessionalEventItem[];
+  theme?: ProfessionalBrandTheme;
+}
+
+const { title, subtitle, items, theme } = Astro.props;
+
+const accentColor = theme?.primaryColor;
+const headingFontFamily = theme?.typography?.headingFontFamily;
+const bodyFontFamily = theme?.typography?.bodyFontFamily;
+
+const sectionBackgroundColor = theme?.surfaces?.eventsSectionBackgroundColor ?? theme?.backgroundColor ?? '#E1E4E8';
+const eventCardBaseColor = theme?.surfaces?.eventCardBaseColor ?? '#000000';
+const eventCardOverlayColor = theme?.surfaces?.eventCardOverlayColor ?? 'rgba(0, 0, 0, 0)';
+const eventCardOverlayHoverColor = theme?.surfaces?.eventCardOverlayHoverColor ?? 'rgba(0, 0, 0, 0.4)';
+const eventCardTitleTextColor = theme?.surfaces?.eventCardTitleTextColor ?? '#FFFFFF';
+const emptyStateTextColor = theme?.surfaces?.emptyStateTextColor ?? '#6B7280';
+const modalBackdropColor = theme?.surfaces?.eventModal?.backdropColor ?? 'rgba(0, 0, 0, 0.8)';
+const modalImageBackgroundColor = theme?.surfaces?.eventModal?.imageBackgroundColor ?? '#000000';
+const modalTitleBackgroundColor = theme?.surfaces?.eventModal?.titleBackgroundColor ?? 'rgba(0, 0, 0, 0.7)';
+const modalTitleTextColor = theme?.surfaces?.eventModal?.titleTextColor ?? '#FFFFFF';
+const modalCloseBackgroundColor = theme?.surfaces?.eventModal?.closeButtonBackgroundColor ?? 'rgba(0, 0, 0, 0.6)';
+const modalCloseHoverBackgroundColor =
+  theme?.surfaces?.eventModal?.closeButtonHoverBackgroundColor ?? 'rgba(0, 0, 0, 0.8)';
+const modalCloseTextColor = theme?.surfaces?.eventModal?.closeButtonTextColor ?? '#FFFFFF';
+
+const sectionStyle = `background-color: ${sectionBackgroundColor}; --professional-event-overlay-color: ${eventCardOverlayColor}; --professional-event-overlay-hover-color: ${eventCardOverlayHoverColor}; --professional-event-title-color: ${eventCardTitleTextColor}; --event-modal-backdrop: ${modalBackdropColor}; --event-modal-image-background: ${modalImageBackgroundColor}; --event-modal-title-background: ${modalTitleBackgroundColor}; --event-modal-title-color: ${modalTitleTextColor}; --event-modal-close-background: ${modalCloseBackgroundColor}; --event-modal-close-hover-background: ${modalCloseHoverBackgroundColor}; --event-modal-close-color: ${modalCloseTextColor};${bodyFontFamily ? ` font-family: ${bodyFontFamily};` : ''}`;
+const eventCardStyle = `background-color: ${eventCardBaseColor};`;
+const emptyStateStyle = `color: ${emptyStateTextColor};${bodyFontFamily ? ` font-family: ${bodyFontFamily};` : ''}`;
+const modalTitleStyle = headingFontFamily ? `font-family: ${headingFontFamily};` : undefined;
+const visibleItems = filterActiveEvents(items);
+
+// columnas dinámicas (máx 4)
+const totalItems = visibleItems.length;
+const effectiveColumns = totalItems >= 4 ? 4 : Math.max(totalItems, 1);
+// Tailwind NO acepta clases dinámicas
+const gridColsClass: Record<number, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'md:grid-cols-3 ',
+  4: 'min-[480px]:grid-cols-2 lg:grid-cols-4',
+};
+
+const isMultiRow = totalItems > 4;
+const gridClass = gridColsClass[effectiveColumns];
+const widthClass = effectiveColumns === 1 ? 'max-w-md' : 'max-w-350';
+const roundedContainer = isMultiRow ? '' : 'rounded-3xl';
+const gapClass = isMultiRow ? 'max-md:gap-4 md:gap-4' : 'max-md:gap-4 md:gap-0';
+const roundedCard = isMultiRow ? 'rounded-3xl' : '';
+---
+
+<section class="w-full pb-10 scrolling-section" style={sectionStyle}>
+  <!-- Header -->
+  <div class="mx-auto w-full px-15 py-10 max-w-350 flex flex-col items-start">
+    <Title title={title} subtitle={subtitle} fontFamily={headingFontFamily} />
+  </div>
+
+  <!-- Grid -->
+  <section id="events" class={`mx-auto px-15 ${widthClass}`}>
+    {
+      totalItems > 0 ? (
+        <div class={`grid overflow-hidden ${gridClass} ${roundedContainer} ${gapClass} `}>
+          {visibleItems.map((event) => {
+            const { day, month } = getEventDateParts(event.eventDate);
+            const meta = getEventMeta(event);
+
+            return (
+              <button
+                class={`
+                  professional-event-card
+                  group 
+                  relative cursor-pointer overflow-hidden h-80  ${roundedCard}
+                `}
+                style={eventCardStyle}
+                popovertarget="event-modal"
+                data-professional-event-card
+                data-track-click="evento"
+                data-track-name={`${event.title} - ${event.eventDate}`}
+                data-event-date={event.eventDate}
+                data-image={event.image}
+                data-flyer={event.flyer}
+                data-title={event.title}
+                data-href={event.href}
+              >
+                <div class="professional-event-card-date-badge absolute left-4 top-4 z-10 rounded-2xl px-3 py-2 text-center">
+                  <span class="professional-event-card-date-day block text-lg font-black leading-none">{day}</span>
+                  <span class="professional-event-card-date-month block text-[11px] font-bold tracking-[0.16em]">
+                    {month}
+                  </span>
+                </div>
+
+                <img
+                  src={event.image}
+                  alt={`Imagen del evento: ${event.title}`}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+
+                <div
+                  class="absolute inset-0 flex items-end professional-event-card-overlay
+                          transition-colors duration-300
+                        "
+                >
+                  <div
+                    class="w-full p-4 text-center text-sm md:text-base font-bold professional-event-card-title translate-y-full transition-transform duration-300
+                group-hover:translate-y-0"
+                  >
+                    <p>{event.title}</p>
+                    {meta.length > 0 && (
+                      <p class="professional-event-card-meta mt-2 text-xs font-medium tracking-[0.08em] uppercase">
+                        {meta.join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="text-center text-lg md:text-2xl" data-professional-events-empty style={emptyStateStyle}>
+          No hay eventos disponibles en este momento.
+        </p>
+      )
+    }
+  </section>
+
+  <EventModal modalId="event-modal" cardSelector="[data-professional-event-card]" titleStyle={modalTitleStyle} />
+</section>
+
+<style>
+  .professional-event-card-overlay {
+    background-color: var(--professional-event-overlay-color);
+  }
+
+  .professional-event-card:hover .professional-event-card-overlay {
+    background-color: var(--professional-event-overlay-hover-color);
+  }
+
+  .professional-event-card-title {
+    color: var(--professional-event-title-color);
+  }
+
+  .professional-event-card-date-badge {
+    background: rgba(15, 23, 42, 0.7);
+    color: #fff;
+    min-width: 3.5rem;
+  }
+
+  .professional-event-card-meta {
+    color: rgba(255, 255, 255, 0.86);
+  }
+</style>
+
+<script>
+  import { setupEventVisibility } from '@/microsites/components/event-modal/events-utils';
+
+  setupEventVisibility({
+    cardSelector: '[data-professional-event-card]',
+    emptyStateSelector: '[data-professional-events-empty]',
+  });
+</script>

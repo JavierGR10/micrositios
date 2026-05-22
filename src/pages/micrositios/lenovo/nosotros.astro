@@ -1,8 +1,8 @@
 ---
-import MicrositeFooter from '@/components/sections/microsites/plans/components/MicrositeFooter.astro';
-import Navbar from '@/components/sections/microsites/plans/components/Navbar.astro';
+import MicrositeFooter from '@/microsites/components/MicrositeFooter.astro';
+import Navbar from '@/microsites/components/Navbar.astro';
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
-import { lenovoConfig } from '../../../components/sections/microsites/config/config-by-plan/lenovo.config';
+import { lenovoConfig } from '../../../microsites/config/data/lenovo.config';
 
 const { brand, meta, branding, navigation, aboutPage, footer, contact } = lenovoConfig;
 const { detailSubtitleColor, secondaryColor, footer: footerTheme } = branding.theme;
@@ -98,5 +98,5 @@ const { detailSubtitleColor, secondaryColor, footer: footerTheme } = branding.th
 </style>
 
 <script>
-  import '@/components/sections/microsites/plans/business/detail-animations.ts';
+  import '@/microsites/plans/business/detail-animations.ts';
 </script>

@@ -9,9 +9,9 @@ import 'swiper/css/parallax';
 // Estilos globales
 // Estilos globales
 import '../styles/global.css';
-import '@/components/sections/microsites/templates/styles-microwebsites.css';
-import WhatsApp from '@/components/sections/microsites/plans/components/WhatsApp.astro';
-import { getActiveBrands, getBrandBySlug } from '@/components/sections/microsites/config/brands';
+import '../styles/microwebsites.css';
+import WhatsApp from '@/microsites/components/WhatsApp.astro';
+import { getActiveBrands, getBrandBySlug } from '@/microsites/config/brands';
 import BaseHead from './BaseHead.astro';
 
 const { pathname, href } = Astro.url;

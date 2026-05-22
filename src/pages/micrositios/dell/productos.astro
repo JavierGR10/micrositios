@@ -1,10 +1,10 @@
 ---
-import AnimationProduct from '@/components/sections/microsites/AnimationProduct';
-import Navbar from '@/components/sections/microsites/plans/components/Navbar.astro';
-import { resolvePremiumTheme } from '@/components/sections/microsites/plans/premium/theme';
+import AnimationProduct from '@/microsites/plans/premium/components/AnimationProduct';
+import Navbar from '@/microsites/components/Navbar.astro';
+import { resolvePremiumTheme } from '@/microsites/plans/premium/theme';
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
-import { getBrandConfig, isBrandPageEnabled } from '@/components/sections/microsites/config/brand-configs';
-import PremiumFooter from '@/components/sections/microsites/plans/premium/components/PremiumFooter.astro';
+import { getBrandConfig, isBrandPageEnabled } from '@/microsites/config/brand-configs';
+import PremiumFooter from '@/microsites/plans/premium/components/PremiumFooter.astro';
 
 const dellConfig = getBrandConfig('dell');
 const isProductsEnabled = isBrandPageEnabled('dell', 'products');

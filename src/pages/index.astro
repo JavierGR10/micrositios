@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { withBasePath } from '@/components/sections/microsites/config/path-utils';
+import { withBasePath } from '@/microsites/config/path-utils';
 
 const cvaLogo = withBasePath('/cva_logo.webp');
 const cvaLogoLight = withBasePath('/cva_logo_letras_blancas.webp');
@@ -114,7 +114,7 @@ const PAGES = [
       </div>
     </header>
 
-    <section id="inicio" class="relative w-full overflow-hidden bg-gradient-to-b from-[#f3f8fc] via-white to-[#dff5ff]">
+    <section id="inicio" class="relative w-full overflow-hidden bg-linear-to-b from-[#f3f8fc] via-white to-[#dff5ff]">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-white/70 to-transparent"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-24 h-64 w-64 -translate-x-1/2 rounded-full bg-[#00aae8]/12 blur-3xl"
@@ -150,12 +150,6 @@ const PAGES = [
             >
               Explorar planes
             </a>
-            <!-- <a
-              href="#premium"
-              class="inline-flex items-center justify-center rounded-full border border-[#87f5e6] bg-white px-6 py-3 text-sm font-bold uppercase tracking-[0.18em] text-[#0079a9] transition hover:border-[#0AFFD8] hover:bg-[#effffc]"
-            >
-              Priorizar premium
-            </a> -->
           </div>
 
           <div data-hero-metrics class="grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
@@ -281,12 +275,6 @@ const PAGES = [
                     </h2>
                   </div>
 
-                  {/* <p class="max-w-xs text-sm leading-relaxed text-slate-600 sm:text-base">
-                    {page.featured
-                      ? 'La opcion con mayor impacto visual, profundidad de contenido y percepcion premium para la marca.'
-                      : 'Una muestra clara del plan para presentar producto, propuesta y presencia comercial con rapidez.'}
-                  </p> */}
-
                   <span
                     class={`inline-flex items-center rounded-full border ${page.style.ctaBorderColor} bg-white/70 px-4 py-2 text-sm font-medium ${page.style.ctaTextColor} transition duration-300 ${page.style.ctaHoverBorderColor} group-hover:bg-white`}
                   >
@@ -306,10 +294,6 @@ const PAGES = [
       >
         <div class="space-y-4">
           <img src={cvaLogoLight} alt="Grupo CVA" class="h-10 w-auto" />
-          <!-- <p class="max-w-2xl text-sm leading-relaxed text-white/72 sm:text-base">
-            Una portada comercial debe captar atención rápido, presentar valor con claridad y dirigir al cliente hacia
-            la alternativa más rentable. Aquí la marca demo atrae; el plan Premium convierte.
-          </p> -->
         </div>
 
         <div class="flex flex-col gap-3 text-sm sm:items-start">
@@ -318,9 +302,6 @@ const PAGES = [
             href={withBasePath('/micrositios/dell')}
             class="font-semibold text-white/84 transition hover:text-[#0AFFD8]">Ir al plan premium</a
           >
-          <!-- <a href="mailto:contacto@grupocva.com" class="font-semibold text-white/84 transition hover:text-[#0AFFD8]">
-            contacto@grupocva.com
-          </a> -->
         </div>
       </div>
     </footer>
@@ -328,7 +309,7 @@ const PAGES = [
 </Layout>
 
 <script>
-  import { prefersReducedMotion, setupPlanGsap } from '@/components/sections/microsites/plans/gsap';
+  import { prefersReducedMotion, setupPlanGsap } from '@/microsites/plans/utils/gsap';
 
   const initSmoothScroll = () => {
     document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {

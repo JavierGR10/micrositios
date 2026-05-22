@@ -1,12 +1,12 @@
 ---
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
-import Navbar from '@/components/sections/microsites/plans/components/Navbar.astro';
-import ProductDetailSection from '@/components/sections/microsites/plans/premium/components/ProductDetailSection.astro';
-import { resolvePremiumTheme } from '@/components/sections/microsites/plans/premium/theme';
-import { getBrandDetailStaticPaths } from '@/components/sections/microsites/config/brand-configs';
-import { dellConfig } from '../../../components/sections/microsites/config/config-by-plan/dell.config';
+import Navbar from '@/microsites/components/Navbar.astro';
+import ProductDetailSection from '@/microsites/plans/premium/components/ProductDetailSection.astro';
+import { resolvePremiumTheme } from '@/microsites/plans/premium/theme';
+import { getBrandDetailStaticPaths } from '@/microsites/config/brand-configs';
+import { dellConfig } from '../../../microsites/config/data/dell.config';
 import Background from '@/assets/microsites/dell/index/background.png';
-import PremiumFooter from '@/components/sections/microsites/plans/premium/components/PremiumFooter.astro';
+import PremiumFooter from '@/microsites/plans/premium/components/PremiumFooter.astro';
 
 export async function getStaticPaths() {
   return getBrandDetailStaticPaths('dell');
@@ -122,6 +122,6 @@ const currentYear = new Date().getFullYear();
   </div>
 
   <script>
-    import '@/components/sections/microsites/plans/premium/secondary-pages-animations';
+    import '@/microsites/plans/premium/secondary-pages-animations';
   </script>
 </MicrositeLayout>

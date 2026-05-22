@@ -1,9 +1,9 @@
 ---
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
-import Navbar from '@/components/sections/microsites/plans/components/Navbar.astro';
-import MicrositeFooter from '@/components/sections/microsites/plans/components/MicrositeFooter.astro';
-import { getBrandDetailStaticPaths } from '@/components/sections/microsites/config/brand-configs';
-import { lenovoConfig } from '../../../components/sections/microsites/config/config-by-plan/lenovo.config';
+import Navbar from '@/microsites/components/Navbar.astro';
+import MicrositeFooter from '@/microsites/components/MicrositeFooter.astro';
+import { getBrandDetailStaticPaths } from '@/microsites/config/brand-configs';
+import { lenovoConfig } from '../../../microsites/config/data/lenovo.config';
 
 export async function getStaticPaths() {
   return getBrandDetailStaticPaths('lenovo');
@@ -164,5 +164,5 @@ const product = sections.productDetails.find((p) => p.slug === details);
 </style>
 
 <script>
-  import '@/components/sections/microsites/plans/business/detail-animations.ts';
+  import '@/microsites/plans/business/detail-animations.ts';
 </script>

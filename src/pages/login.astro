@@ -1,5 +1,5 @@
 ---
-import { withBasePath } from '@/components/sections/microsites/config/path-utils';
+import { withBasePath } from '@/microsites/config/path-utils';
 import Layout from '@/layouts/Layout.astro';
 import type { JSX } from 'astro/jsx-runtime';
 
@@ -97,7 +97,7 @@ const fields = [
 </Layout>
 <script>
   import { handleLogin } from '@/lib/auth';
-  import { animateSplitText, prefersReducedMotion, setupPlanGsap } from '@/components/sections/microsites/plans/gsap';
+  import { animateSplitText, prefersReducedMotion, setupPlanGsap } from '@/microsites/plans/utils/gsap';
 
   const initLoginAnimations = () => {
     const { gsap } = setupPlanGsap();

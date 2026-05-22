@@ -1,10 +1,10 @@
 ---
-import Navbar from '@/components/sections/microsites/plans/components/Navbar.astro';
-import MicrositeMediaSection from '@/components/sections/microsites/plans/components/MicrositeMediaSection.astro';
-import PremiumFooter from '@/components/sections/microsites/plans/premium/components/PremiumFooter.astro';
-import { resolvePremiumTheme } from '@/components/sections/microsites/plans/premium/theme';
+import Navbar from '@/microsites/components/Navbar.astro';
+import MicrositeMediaSection from '@/microsites/components/MicrositeMediaSection.astro';
+import PremiumFooter from '@/microsites/plans/premium/components/PremiumFooter.astro';
+import { resolvePremiumTheme } from '@/microsites/plans/premium/theme';
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
-import { getBrandConfig, isBrandPageEnabled } from '@/components/sections/microsites/config/brand-configs';
+import { getBrandConfig, isBrandPageEnabled } from '@/microsites/config/brand-configs';
 
 const dellConfig = getBrandConfig('dell');
 const isAboutEnabled = isBrandPageEnabled('dell', 'about');
@@ -96,6 +96,6 @@ const resolvedTheme = resolvePremiumTheme(branding.theme);
   </div>
 
   <script>
-    import '@/components/sections/microsites/plans/premium/secondary-pages-animations';
+    import '@/microsites/plans/premium/secondary-pages-animations';
   </script>
 </MicrositeLayout>

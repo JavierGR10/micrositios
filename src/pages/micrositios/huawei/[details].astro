@@ -1,10 +1,10 @@
 ---
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
-import Navbar from '@/components/sections/microsites/plans/components/Navbar.astro';
-import Footer from '@/components/sections/microsites/plans/professional/components/Footer.astro';
-import type { ProfessionalProductDetailProduct } from '@/components/sections/microsites/plans/professional/types/professional';
-import { getBrandDetailStaticPaths } from '@/components/sections/microsites/config/brand-configs';
-import { huaweiConfig } from '../../../components/sections/microsites/config/config-by-plan/huawei.config';
+import Navbar from '@/microsites/components/Navbar.astro';
+import Footer from '@/microsites/plans/professional/components/Footer.astro';
+import type { ProfessionalProductDetailProduct } from '@/microsites/plans/professional/types/professional';
+import { getBrandDetailStaticPaths } from '@/microsites/config/brand-configs';
+import { huaweiConfig } from '../../../microsites/config/data/huawei.config';
 
 export async function getStaticPaths() {
   return getBrandDetailStaticPaths('huawei');
@@ -132,5 +132,5 @@ const specsGridClass = numberCols
 </style>
 
 <script>
-  import '@/components/sections/microsites/plans/professional/detail-animations.ts';
+  import '@/microsites/plans/professional/detail-animations.ts';
 </script>
