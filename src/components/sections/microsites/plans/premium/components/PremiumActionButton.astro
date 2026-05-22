@@ -1,5 +1,6 @@
 ---
 interface Props {
+  as?: 'a' | 'span';
   href?: string;
   label: string;
   variant?: 'wave-outline' | 'wave-filled' | 'glow';
@@ -8,9 +9,12 @@ interface Props {
   id?: string;
   class?: string;
   style?: string;
+  trackClick?: string;
+  trackName?: string;
 }
 
 const {
+  as = 'a',
   href = '#',
   label,
   variant = 'wave-outline',
@@ -19,17 +23,20 @@ const {
   id,
   class: className = '',
   style = '',
+  trackClick,
+  trackName,
 } = Astro.props as Props;
 
 const safeRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
 const isWaveVariant = variant === 'wave-outline' || variant === 'wave-filled';
+const Tag = as;
 ---
 
-<a
-  href={href}
+<Tag
+  href={as === 'a' ? href : undefined}
   id={id}
-  target={target}
-  rel={safeRel}
+  target={as === 'a' ? target : undefined}
+  rel={as === 'a' ? safeRel : undefined}
   class:list={[
     'premium-action-button',
     isWaveVariant ? 'premium-action-button--wave' : 'premium-action-button--glow',
@@ -37,9 +44,11 @@ const isWaveVariant = variant === 'wave-outline' || variant === 'wave-filled';
     className,
   ]}
   style={style}
+  data-track-click={trackClick}
+  data-track-name={trackName}
 >
   <span class="premium-action-button__label">{label}</span>
-</a>
+</Tag>
 
 <style>
   .premium-action-button {
