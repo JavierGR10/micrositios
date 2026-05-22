@@ -34,7 +34,13 @@ const sectionStyle = `--business-services-panel-background: ${theme?.panelBackgr
     <div class="business-services-grid grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" data-services-grid>
       {
         visibleServices.map((item: BusinessServiceItem) => (
-          <article class="business-service-card flex h-full flex-col overflow-hidden group" data-service-extra="false">
+          <a
+            href={item.href ?? '#'}
+            class="business-service-card flex h-full flex-col overflow-hidden group"
+            data-service-extra="false"
+            data-track-click="servicio"
+            data-track-name={item.title}
+          >
             {item.image && (
               <div class="business-service-card-media overflow-hidden relative">
                 <img
@@ -52,19 +58,8 @@ const sectionStyle = `--business-services-panel-background: ${theme?.panelBackgr
               <div class="flex flex-1 flex-col gap-3 min-h-45">
                 <p class="business-service-card-description  leading-relaxed font-medium">{item.description}</p>
               </div>
-
-              {item.href && (
-                <a
-                  href={item.href}
-                  class="business-service-card-cta mt-6 inline-flex w-fit items-center justify-center rounded-xl px-6 py-2.5 text-sm font-bold transition lg:text-base"
-                  data-track-click="servicio"
-                  data-track-name={item.title}
-                >
-                  {item.ctaLabel ?? services.cardButtonText ?? 'Conocer servicio'}
-                </a>
-              )}
             </div>
-          </article>
+          </a>
         ))
       }
 
@@ -80,9 +75,12 @@ const sectionStyle = `--business-services-panel-background: ${theme?.panelBackgr
               data-services-extra-grid
             >
               {extraServices.map((item: BusinessServiceItem) => (
-                <article
+                <a
+                  href={item.href}
                   class="business-service-card flex h-full flex-col overflow-hidden group"
                   data-service-extra="true"
+                  data-track-click="servicio"
+                  data-track-name={item.title}
                 >
                   {item.image && (
                     <div class="business-service-card-media overflow-hidden relative">
@@ -103,19 +101,8 @@ const sectionStyle = `--business-services-panel-background: ${theme?.panelBackgr
                         {item.description}
                       </p>
                     </div>
-
-                    {item.href && (
-                      <a
-                        href={item.href}
-                        class="business-service-card-cta mt-6 inline-flex w-fit items-center justify-center rounded-xl px-6 py-2.5 text-sm font-bold transition lg:text-base"
-                        data-track-click="servicio"
-                        data-track-name={item.title}
-                      >
-                        {item.ctaLabel ?? services.cardButtonText ?? 'Conocer servicio'}
-                      </a>
-                    )}
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
