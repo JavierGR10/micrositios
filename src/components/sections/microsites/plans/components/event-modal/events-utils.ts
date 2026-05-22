@@ -1,4 +1,4 @@
-import type { MicrositeEventMetadata } from '../shared.types';
+import type { MicrositeEventMetadata } from '../../shared.types';
 
 type EventLike = MicrositeEventMetadata;
 

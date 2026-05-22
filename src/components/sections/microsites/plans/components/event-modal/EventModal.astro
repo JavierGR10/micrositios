@@ -1,0 +1,49 @@
+---
+import './event-modal.css';
+
+interface Props {
+  modalId: string;
+  cardSelector: string;
+  titleStyle?: string;
+  closeLabel?: string;
+}
+
+const { modalId, cardSelector, titleStyle, closeLabel = 'Cerrar' } = Astro.props as Props;
+---
+
+<div id={modalId} popover class="event-modal-base" data-event-modal-root data-card-selector={cardSelector}>
+  <figure class="relative grid place-items-center">
+    <a target="_blank" rel="noopener noreferrer" class="event-modal-link" data-event-modal-link>
+      <img
+        src=""
+        alt=""
+        class="max-h-[90vh] max-w-[90vw] rounded-2xl object-contain event-modal-image"
+        data-event-modal-image
+      />
+    </a>
+
+    <figcaption
+      class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-sm font-bold backdrop-blur event-modal-title"
+      style={titleStyle}
+      data-event-modal-title
+    >
+    </figcaption>
+
+    <button
+      popovertarget={modalId}
+      popovertargetaction="hide"
+      aria-label={closeLabel}
+      class="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-sm event-modal-close backdrop-blur ease-in-out duration-300 cursor-pointer"
+    >
+      ✕
+    </button>
+  </figure>
+</div>
+
+<script>
+  import { setupEventModal } from './event-modal';
+
+  document.querySelectorAll<HTMLElement>('[data-event-modal-root]').forEach((modal) => {
+    setupEventModal({ modal });
+  });
+</script>

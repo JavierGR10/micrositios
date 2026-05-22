@@ -1,26 +1,22 @@
 interface EventModalOptions {
-  modalId: string;
-  imageId: string;
-  titleId: string;
-  cardSelector: string;
-  linkSelector: string;
+  modal: HTMLElement;
 }
 
-export const setupEventModal = ({
-  modalId,
-  imageId,
-  titleId,
-  cardSelector,
-  linkSelector,
-}: EventModalOptions) => {
-  const modal = document.getElementById(modalId) as HTMLElement | null;
-  const modalImage = document.getElementById(imageId) as HTMLImageElement | null;
-  const modalTitle = document.getElementById(titleId) as HTMLElement | null;
-  const modalHref = modal?.querySelector<HTMLAnchorElement>(linkSelector) ?? null;
-
-  if (!modal || !modalImage || !modalTitle || !modalHref) {
+export const setupEventModal = ({ modal }: EventModalOptions) => {
+  if (modal.dataset.eventModalInitialized === 'true') {
     return;
   }
+
+  const cardSelector = modal.dataset.cardSelector;
+  const modalImage = modal.querySelector<HTMLImageElement>('[data-event-modal-image]');
+  const modalTitle = modal.querySelector<HTMLElement>('[data-event-modal-title]');
+  const modalHref = modal.querySelector<HTMLAnchorElement>('[data-event-modal-link]');
+
+  if (!cardSelector || !modalImage || !modalTitle || !modalHref) {
+    return;
+  }
+
+  modal.dataset.eventModalInitialized = 'true';
 
   document.querySelectorAll<HTMLElement>(cardSelector).forEach((card) => {
     card.addEventListener('click', () => {
