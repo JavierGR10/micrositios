@@ -32,6 +32,9 @@ jobs:
 
       - name: Build Astro
         run: npm run build
+        env:
+          PUBLIC_ADMIN_USER: ${{ vars.PUBLIC_ADMIN_USER }}
+          PUBLIC_ADMIN_PASSWORD: ${{ vars.PUBLIC_ADMIN_PASSWORD }}
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
