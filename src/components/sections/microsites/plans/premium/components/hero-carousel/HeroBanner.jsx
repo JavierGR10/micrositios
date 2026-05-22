@@ -37,7 +37,7 @@ function HeroBanner({ hero, theme, rounded, isActive }) {
   const roundedClass = rounded ? 'rounded-2xl md:rounded-3xl' : '';
   const buttonClass =
     'cursor-pointer w-1/2 sm:max-w-[280px] transition-colors duration-500 py-2 px-3 font-extrabold text-sm lg:text-base text-center border';
-  const bannerTrackName = hero.title ?? hero.subtitle ?? 'banner principal';
+  const bannerTrackName = hero.alt ?? hero.title ?? hero.subtitle ?? 'banner principal';
   const bannerCtaTrackName = hero.buttonText ?? bannerTrackName;
   const titleClass = 'text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold';
   const subtitleClass = 'mb-4 md:mb-5 font-bold text-xs sm:text-sm lg:text-base';
