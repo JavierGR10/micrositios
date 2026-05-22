@@ -2,18 +2,16 @@
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
-import MicrositeFooter from '../../components/MicrositeFooter.astro';
 import HeroCarousel from './components/HeroCarousel/HeroCarousel';
 import ProductCard from './components/ProductCard.astro';
 import BannerSection from './components/BannerSection.astro';
 import ServicesSection from './components/ServicesSection.astro';
 import PopupModal from '@/microsites/components/PopupModal.astro';
-import MicrositeMediaSection from '@/microsites/components/MicrositeMediaSection.astro';
+import VideoSection from '@/microsites/components/VideoSection.astro';
 
 import type {
   BusinessMicrositeConfig,
   ProductItem,
-  BusinessEventItem,
   BusinessBannerTheme,
   BusinessProductCardTheme,
   BusinessProductCardCtaTheme,
@@ -21,6 +19,7 @@ import type {
   BusinessHeroTextTheme,
 } from './types';
 import EventsGallery from './components/EventsGallery.astro';
+import Footer from './components/Footer.astro';
 
 interface Props {
   config: BusinessMicrositeConfig;
@@ -212,7 +211,7 @@ const getProductSlotClass = (index: number) => classes[layout[index] as keyof ty
       ) : null
     }
 
-    <MicrositeMediaSection
+    <VideoSection
       config={sections.video}
       sectionClass="mb-5"
       videoClass="w-full h-screen object-cover [&::-webkit-media-controls-fullscreen-button]:hidden"
@@ -245,12 +244,7 @@ const getProductSlotClass = (index: number) => classes[layout[index] as keyof ty
 
     <EventsGallery events={sections.events} primaryColor={primaryColor} />
 
-    <MicrositeFooter
-      logo={branding.logos.footer}
-      brandName={brand.name}
-      contact={footer.contact}
-      footerTheme={footerTheme}
-    />
+    <Footer logo={branding.logos.footer} brandName={brand.name} contact={footer.contact} footerTheme={footerTheme} />
   </div>
 </MicrositeLayout>
 

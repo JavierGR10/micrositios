@@ -8,7 +8,7 @@ import PremiumFooter from './components/PremiumFooter.astro';
 import PopupModal from '../../components/PopupModal.astro';
 import PremiumProductsSection from './components/PremiumProductsSection.astro';
 import PremiumServicesSection from './components/PremiumServicesSection.astro';
-import MicrositeMediaSection from '@/microsites/components/MicrositeMediaSection.astro';
+import VideoSection from '@/microsites/components/VideoSection.astro';
 import { resolvePremiumTheme } from './theme';
 import type { PremiumMicrositeConfig } from './types';
 
@@ -50,7 +50,7 @@ const resolvedTheme = resolvePremiumTheme(branding.theme);
 
     <PremiumProductsSection products={products} />
     <PremiumServicesSection services={services} cardButtonText={products.buttonText} />
-    <MicrositeMediaSection
+    <VideoSection
       config={sections.video}
       sectionClass="mb-8"
       videoClass="w-full h-screen object-cover [&::-webkit-media-controls-fullscreen-button]:hidden"
