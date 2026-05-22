@@ -189,7 +189,7 @@ export const dellConfig = withBasePathConfig({
     heroes: [
       {
         type: 'image-background',
-        title: 'Banner Dell 01',
+        alt: 'Banner Dell 01',
         backgroundImage: Banner2.src,
         responsiveBackgroundImage: {
           mobile: {
@@ -205,7 +205,7 @@ export const dellConfig = withBasePathConfig({
       },
       {
         type: 'image-background',
-        title: 'Banner Dell 02',
+        alt: 'Banner Dell 02',
         backgroundImage: 'https://www.grupocva.com/slider/1733_D.jpg',
         responsiveBackgroundImage: {
           mobile: {
@@ -221,7 +221,7 @@ export const dellConfig = withBasePathConfig({
       },
       {
         type: 'image-background',
-        title: 'Banner Dell 03',
+        alt: 'Banner Dell 03',
         backgroundImage: Banner1.src,
         responsiveBackgroundImage: {
           mobile: {
@@ -235,19 +235,15 @@ export const dellConfig = withBasePathConfig({
           },
         },
         subtitle: 'Plateado',
-        // description: 'Texto adicional opcional',
         buttonText: 'Descubre todo su potencial',
         buttonHref: '/micrositios/dell/productos',
       },
 
       {
         type: 'image-background',
-        title: 'Video Dell 04',
+        alt: 'Video Dell 04',
         backgroundVideo: BannerVideoDell,
         backgroundVideoPoster: Banner4.src,
-        // title: 'Soluciones Dell para entornos de alto desempeño',
-        // subtitle: 'Infraestructura y movilidad para equipos que exigen continuidad.',
-        // buttonText: 'Explora el portafolio Dell',
         buttonHref: '/micrositios/dell/productos',
       },
     ],
