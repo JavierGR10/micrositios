@@ -1,9 +1,8 @@
 ---
-import MicrositeFooter from '@/microsites/components/MicrositeFooter.astro';
 import Navbar from '@/microsites/components/Navbar.astro';
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
 import { lenovoConfig } from '../../../microsites/config/data/lenovo.config';
-
+import Footer from '@/microsites/plans/business/components/Footer.astro';
 const { brand, meta, branding, navigation, aboutPage, footer, contact } = lenovoConfig;
 const { detailSubtitleColor, secondaryColor, footer: footerTheme } = branding.theme;
 
@@ -54,7 +53,7 @@ const { detailSubtitleColor, secondaryColor, footer: footerTheme } = branding.th
           />
         </section>
 
-        <MicrositeFooter
+        <Footer
           logo={branding.logos.footer}
           brandName={brand.name}
           contact={footer.contact}

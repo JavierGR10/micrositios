@@ -1,6 +1,6 @@
 ---
 import Navbar from '@/microsites/components/Navbar.astro';
-import MicrositeMediaSection from '@/microsites/components/MicrositeMediaSection.astro';
+import VideoSection from '@/microsites/components/VideoSection.astro';
 import PremiumFooter from '@/microsites/plans/premium/components/PremiumFooter.astro';
 import { resolvePremiumTheme } from '@/microsites/plans/premium/theme';
 import MicrositeLayout from '@/layouts/MicrositeLayout.astro';
@@ -71,7 +71,7 @@ const resolvedTheme = resolvePremiumTheme(branding.theme);
             </section>
 
             {aboutPage.video?.enabled && (
-              <MicrositeMediaSection
+              <VideoSection
                 config={aboutPage.video}
                 sectionClass="mt-14 md:mt-18 lg:mt-22"
                 videoClass="w-full object-cover"
