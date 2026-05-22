@@ -189,6 +189,7 @@ export const dellConfig = withBasePathConfig({
     heroes: [
       {
         type: 'image-background',
+        title: 'Banner Dell 01',
         backgroundImage: Banner2.src,
         responsiveBackgroundImage: {
           mobile: {
@@ -204,6 +205,7 @@ export const dellConfig = withBasePathConfig({
       },
       {
         type: 'image-background',
+        title: 'Banner Dell 02',
         backgroundImage: 'https://www.grupocva.com/slider/1733_D.jpg',
         responsiveBackgroundImage: {
           mobile: {
@@ -219,6 +221,7 @@ export const dellConfig = withBasePathConfig({
       },
       {
         type: 'image-background',
+        title: 'Banner Dell 03',
         backgroundImage: Banner1.src,
         responsiveBackgroundImage: {
           mobile: {
@@ -231,7 +234,6 @@ export const dellConfig = withBasePathConfig({
             image: Banner1.src,
           },
         },
-        title: 'Notebook Dell Dc15250 15.6 Ci7 16 Gb Ram 1tb Ssd W11 Silver',
         subtitle: 'Plateado',
         // description: 'Texto adicional opcional',
         buttonText: 'Descubre todo su potencial',
@@ -240,6 +242,7 @@ export const dellConfig = withBasePathConfig({
 
       {
         type: 'image-background',
+        title: 'Video Dell 04',
         backgroundVideo: BannerVideoDell,
         backgroundVideoPoster: Banner4.src,
         // title: 'Soluciones Dell para entornos de alto desempeño',
