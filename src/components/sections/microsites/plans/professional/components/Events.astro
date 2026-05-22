@@ -49,16 +49,16 @@ const effectiveColumns = totalItems >= 4 ? 4 : Math.max(totalItems, 1);
 const gridColsClass: Record<number, string> = {
   1: 'grid-cols-1',
   2: 'grid-cols-2',
-  3: 'grid-cols-3 ',
-  4: 'min-[480px]:grid-cols-2 md:grid-cols-4',
+  3: 'md:grid-cols-3 ',
+  4: 'min-[480px]:grid-cols-2 lg:grid-cols-4',
 };
 
+const isMultiRow = totalItems > 4;
 const gridClass = gridColsClass[effectiveColumns];
-
-// ancho max cuando solo hay 1 columna
 const widthClass = effectiveColumns === 1 ? 'max-w-md' : 'max-w-350';
-const roundedClass = totalItems <= 4 ? 'rounded-3xl' : '';
-const roundedCard = totalItems >= 4 ? 'max-md:rounded-2xl rounded-3xl' : ' rounded-3xl';
+const roundedContainer = isMultiRow ? '' : 'rounded-3xl';
+const gapClass = isMultiRow ? 'max-md:gap-4 md:gap-4' : 'max-md:gap-4 md:gap-0';
+const roundedCard = isMultiRow ? 'rounded-3xl' : '';
 ---
 
 <section class="w-full pb-10 scrolling-section" style={sectionStyle}>
@@ -71,8 +71,8 @@ const roundedCard = totalItems >= 4 ? 'max-md:rounded-2xl rounded-3xl' : ' round
   <section id="events" class={`mx-auto px-15 ${widthClass}`}>
     {
       totalItems > 0 ? (
-        <div class={`grid overflow-hidden max-md:gap-4 md:gap-0 ${gridClass} ${roundedClass}`}>
-          {visibleItems.map((event, idx) => {
+        <div class={`grid overflow-hidden ${gridClass} ${roundedContainer} ${gapClass} `}>
+          {visibleItems.map((event) => {
             const { day, month } = getEventDateParts(event.eventDate);
             const meta = getEventMeta(event);
 
