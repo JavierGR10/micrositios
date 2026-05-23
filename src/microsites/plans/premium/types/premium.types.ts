@@ -331,6 +331,7 @@ export interface PremiumPopupModalConfig {
 
 export interface PremiumAboutPageConfig {
   metaTitle?: string;
+  metaDescription?: string;
   title: string;
   description: string;
   image?: string;

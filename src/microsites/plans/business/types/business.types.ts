@@ -252,6 +252,7 @@ export interface BusinessPopupModalConfig {
 
 export interface BusinessAboutPageConfig {
   metaTitle?: string;
+  metaDescription?: string;
   title: string;
   subtitle: string;
   description: string;
