@@ -53,9 +53,9 @@ export const lenovoConfig = withBasePathConfig({
   },
 
   meta: {
-    title: 'Micrositio Lenovo - Grupo CVA',
+    title: 'Lenovo - Soluciones Tecnológicas para tu Negocio | CVA',
     description:
-      'Descubre las soluciones tecnológicas de Lenovo a través de nuestro micrositio dedicado. Explora productos, servicios y eventos exclusivos diseñados para impulsar tu negocio con la innovación de Lenovo.',
+      'Descubre las soluciones tecnológicas de Lenovo en nuestro micrositio. Explora productos y servicios exclusivos para tu negocio con la innovación de Lenovo.',
     favicon: 'https://support.lenovo.com/esv4/images/l-favicon.ico',
   },
 
@@ -577,7 +577,9 @@ export const lenovoConfig = withBasePathConfig({
   },
 
   aboutPage: {
-    metaTitle: 'Nosotros Lenovo - Grupo CVA',
+    metaTitle: 'Nosotros - Lenovo y Grupo CVA: Alianza Tecnológica',
+    metaDescription:
+      'Conoce la historia de Lenovo, pionera en ordenadores desde 1984 y hoy líder tecnológico global. Descubre cómo innovamos para tu negocio.',
     title: '1 Empresario, 10 Ingenierosy  25 000 USD',
     subtitle: 'NOSOTROS',
     description:

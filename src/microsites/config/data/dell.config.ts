@@ -41,10 +41,10 @@ export const dellConfig = withBasePathConfig({
   },
 
   meta: {
-    title: 'Micrositio Dell - Grupo CVA',
-    productsTitle: 'Productos Dell - Grupo CVA',
+    title: 'Dell - Soluciones Tecnológicas para tu Negocio | CVA',
+    productsTitle: 'Productos Dell - Soluciones Tecnológicas | Grupo CVA',
     description:
-      'Descubre las soluciones tecnológicas de Dell a través de nuestro micrositio dedicado. Explora productos, servicios y eventos exclusivos diseñados para impulsar tu negocio con la innovación de Dell.',
+      'Descubre las soluciones tecnológicas de Dell en nuestro micrositio. Explora productos y servicios exclusivos para tu negocio con la innovación de Dell.',
     favicon: 'https://www.dell.com/favicon.ico',
   },
 
@@ -554,7 +554,9 @@ export const dellConfig = withBasePathConfig({
   },
 
   aboutPage: {
-    metaTitle: 'Nosotros Dell - Grupo CVA',
+    metaTitle: 'Nosotros - Dell y Grupo CVA: Una Alianza Tecnológica',
+    metaDescription:
+      'Conoce la historia de Dell, fundada en 1984 por Michael Dell y hoy líder global en soluciones tecnológicas. Descubre cómo transformamos tu negocio.',
     title: 'NOSOTROS',
     description:
       'Dell Technologies fue fundada en 1984 por Michael Dell en Austin, Texas, con la idea innovadora de vender computadoras directamente a los clientes, eliminando intermediarios y ofreciendo equipos personalizados según las necesidades de cada usuario. Con el tiempo, la empresa creció hasta convertirse en uno de los fabricantes de tecnología más importantes del mundo, ampliando su portafolio a laptops, servidores, almacenamiento, soluciones en la nube e infraestructura empresarial. Hoy, Dell Technologies es reconocida por impulsar la transformación digital de empresas y usuarios a través de soluciones tecnológicas confiables e innovadoras.',

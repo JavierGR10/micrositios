@@ -49,9 +49,9 @@ export const huaweiConfig = withBasePathConfig({
 
   // METADATOS SEO
   meta: {
-    title: 'Micrositio Huawei - Grupo CVA',
+    title: 'Huawei - Soluciones Tecnológicas para tu Negocio | CVA',
     description:
-      'Descubre las soluciones tecnológicas de Huawei a través de nuestro micrositio dedicado. Explora productos, servicios y eventos exclusivos diseñados para impulsar tu negocio con la innovación de Huawei.',
+      'Descubre las soluciones tecnológicas de Huawei en nuestro micrositio. Explora productos y servicios exclusivos para tu negocio con la innovación de Huawei.',
     favicon: 'https://consumer.huawei.com//dam/content/dam/huawei-cbg-site/common/huawei-logo.png',
   },
 
