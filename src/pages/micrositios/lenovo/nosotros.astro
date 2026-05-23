@@ -11,7 +11,7 @@ const { detailSubtitleColor, secondaryColor, footer: footerTheme } = branding.th
 
 <MicrositeLayout
   title={`${aboutPage?.metaTitle ?? 'Nosotros'} - ${brand.name}`}
-  description={aboutPage?.description ?? meta.description}
+  description={aboutPage?.metaDescription ?? aboutPage?.description ?? meta.description}
   favicon={meta.favicon}
   whatsappUrl={contact?.whatsapp}
 >
