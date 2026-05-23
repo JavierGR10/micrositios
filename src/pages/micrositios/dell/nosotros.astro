@@ -14,7 +14,7 @@ const resolvedTheme = resolvePremiumTheme(branding.theme);
 
 <MicrositeLayout
   title={aboutPage?.metaTitle ?? `Nosotros ${brand.name} - Grupo CVA`}
-  description={aboutPage?.description ?? meta.description}
+  description={aboutPage?.metaDescription ?? aboutPage?.description ?? meta.description}
   favicon={meta.favicon}
   whatsappUrl={contact?.whatsapp}
 >
