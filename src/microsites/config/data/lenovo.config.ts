@@ -542,7 +542,7 @@ export const lenovoConfig = withBasePathConfig({
     description:
       '<p class="mb-5">Lenovo fue pionera en el mercado mundial de ordenadores cuando se fundó hace cuatro décadas. A partir de una inversión inicial de tan solo 25 000 USD, Lenovo ha crecido hasta convertirse en no solo uno de los mayores fabricantes de ordenadores del mundo, si no también en líder tecnológico mundial en campos como la sostenibilidad corporativa.</p><p>La historia de Lenovo comienza en una habitación polvorienta de Pekín en 1984, el mismo año en que IBM lanzó su primer ordenador portátil, el IBM Portable PC, con un peso de 13,60 kg. La historia de ambas empresas fue entrelazándose a lo largo de los siguientes años.</p>',
     image: lenovoAssets.about.src,
-    imageAlt: 'Dell Technologies impulsando la innovación',
+    imageAlt: 'Oficina original de Lenovo en Pekín',
     additionalInfo: `
           <ul class="business-detail-timeline space-y-5 text-justify">
             <li>
@@ -586,6 +586,7 @@ export const lenovoConfig = withBasePathConfig({
     image: lenovoAssets.modal.src,
     alt: 'Promoción Lenovo',
     href: '/micrositios/lenovo/nosotros',
+    sizeContent: 'max-w-[1329px] max-h-[550px]',
   },
 
   footer: {
