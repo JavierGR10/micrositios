@@ -14,9 +14,10 @@ interface PopupModalTheme {
 interface Props {
   popupModal: PopupModalData;
   theme?: PopupModalTheme;
+  sizeContent?: string;
 }
 
-const { popupModal, theme } = Astro.props as Props;
+const { popupModal, theme, sizeContent = 'w-[92%] max-w-250  max-h-140 ' } = Astro.props as Props;
 const popupStorageKey = `microsite-popup:${popupModal.href}:${popupModal.image}`.replace(/[^a-zA-Z0-9:_-]/g, '_');
 const popupDelayMs = 3500;
 const popupCooldownMs = 24 * 60 * 60 * 1000;
@@ -35,7 +36,7 @@ const closeStyle = `background: ${theme?.closeBackground ?? 'rgba(0, 0, 0, 0.45)
 >
   <div
     id="popup-modal"
-    class="microsite-popup-modal relative max-h-140 w-[92%] max-w-250 overflow-hidden rounded-[30px] shadow-[0_30px_90px_rgba(0,0,0,0.35)]"
+    class={`microsite-popup-modal relative ${sizeContent} overflow-hidden rounded-xl md:rounded-[30px] shadow-[0_30px_90px_rgba(0,0,0,0.35)]`}
   >
     <button
       id="popup-close"
@@ -67,7 +68,7 @@ const closeStyle = `background: ${theme?.closeBackground ?? 'rgba(0, 0, 0, 0.45)
   }
 
   .microsite-popup-modal {
-    clip-path: inset(50% 35% 50% 35% round 28px);
+    clip-path: inset(50% 35% 50% 35%);
     opacity: 0;
     transform: scale(0.85);
     transition:
@@ -77,13 +78,13 @@ const closeStyle = `background: ${theme?.closeBackground ?? 'rgba(0, 0, 0, 0.45)
   }
 
   .microsite-popup-modal.is-open {
-    clip-path: inset(0% 0% 0% 0% round 28px);
+    clip-path: inset(0% 0% 0% 0%);
     opacity: 1;
     transform: scale(1);
   }
 
   .microsite-popup-modal.is-closing {
-    clip-path: inset(50% 50% 50% 50% round 28px);
+    clip-path: inset(50% 50% 50% 50%);
     opacity: 0;
     transform: scale(0.8);
     transition:
