@@ -115,7 +115,11 @@ const getProductSlotClass = (index: number) => classes[layout[index] as keyof ty
   whatsappUrl={contact?.whatsapp}
 >
   <div class="business-plan" style={businessCssVars}>
-    {popupModal?.enabled && <PopupModal popupModal={popupModal} theme={popupTheme} />}
+    {
+      popupModal?.enabled && (
+        <PopupModal popupModal={popupModal} theme={popupTheme} sizeContent={popupModal.sizeContent} />
+      )
+    }
 
     <Navbar logo={branding.logos.header} basePath={navigation.basePath} items={navigation.items} />
 
