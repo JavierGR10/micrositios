@@ -103,6 +103,8 @@ export interface CatalogueSectionConfig {
   description: string;
   image: string;
   imageAlt?: string;
+  buttonText?: string;
+  buttonHref?: string;
 }
 
 export interface BusinessEventItem extends EventItem {}
