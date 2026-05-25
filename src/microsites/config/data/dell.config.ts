@@ -1,36 +1,5 @@
-import Banner1 from '@/assets/microsites/dell/index/banner-1.png';
-import Banner2 from '@/assets/microsites/dell/index/banner-2.png';
-import Banner3 from '@/assets/microsites/dell/index/banner-3.png';
-import Banner4 from '@/assets/microsites/dell/index/banner-4.png';
-import BannerPopup from '@/assets/microsites/dell/index/banner-popup.png';
-import BannerProduct from '@/assets/microsites/dell/index/banner-product-1.png';
-import CataloguePreview from '@/assets/microsites/dell/index/catalogue-preview.png';
-import LogoFooter from '@/assets/microsites/dell/index/logo-footer.png';
-import LogoHeader from '@/assets/microsites/dell/index/logo-header.png';
-import ProductDesktop from '@/assets/microsites/dell/index/product-desktop.png';
-import ProductHeadset from '@/assets/microsites/dell/index/product-headset.png';
-import ProductLaptop from '@/assets/microsites/dell/index/product-laptop.png';
-import ProductMonitor from '@/assets/microsites/dell/index/product-monitor.png';
-import ProductMouse from '@/assets/microsites/dell/index/product-mouse.png';
-import ProductPortatil from '@/assets/microsites/dell/index/product-portatil.png';
-import Service1 from '@/assets/microsites/dell/index/service-1.png';
-import Service2 from '@/assets/microsites/dell/index/service-2.png';
-import Service3 from '@/assets/microsites/dell/index/service-3.png';
-import VideoDell from '@/assets/microsites/dell/index/video.mp4';
-import BannerVideoDell from '@/assets/microsites/dell/index/banner_video.mp4';
-import BannerUs from '@/assets/microsites/dell/index/banner-us.png';
-import VideoUs from '@/assets/microsites/dell/index/nosotros.mp4';
+import { dellAssets } from '@/assets/microsites/dell/assets';
 import type { PremiumMicrositeConfig } from '@/microsites/plans/premium/types';
-
-// details
-import LaptopDellEleganceColors from '@/assets/microsites/dell/details/laptop-dell/elegance-colors.png';
-import LaptopDellHighPerformance from '@/assets/microsites/dell/details/laptop-dell/high-performance.png';
-import LaptopDellHero from '@/assets/microsites/dell/details/laptop-dell/laptop-dell-hero.png';
-import LaptopDellModels from '@/assets/microsites/dell/details/laptop-dell/models.png';
-import LaptopDellPorts2 from '@/assets/microsites/dell/details/laptop-dell/ports-and-slots-2.png';
-import LaptopDellPorts from '@/assets/microsites/dell/details/laptop-dell/ports-and-slots.png';
-import LaptopDellTechnologyGameBottom from '@/assets/microsites/dell/details/laptop-dell/technology-game-bottom-image.png';
-import LaptopDellTechnologyGame from '@/assets/microsites/dell/details/laptop-dell/technology-game.png';
 import { withBasePathConfig } from '../path-utils';
 
 export const dellConfig = withBasePathConfig({
@@ -51,11 +20,11 @@ export const dellConfig = withBasePathConfig({
   branding: {
     logos: {
       header: {
-        src: LogoHeader.src,
+        src: dellAssets.logo.header.src,
         alt: 'Logo Dell',
       },
       footer: {
-        src: LogoHeader.src,
+        src: dellAssets.logo.header.src,
         alt: 'Logo Dell Footer',
       },
     },
@@ -190,10 +159,10 @@ export const dellConfig = withBasePathConfig({
       {
         type: 'image-background',
         alt: 'Banner Dell 01',
-        backgroundImage: Banner2.src,
+        backgroundImage: dellAssets.hero.bgSlide.src,
         responsiveBackgroundImage: {
           mobile: {
-            image: Banner2.src,
+            image: dellAssets.hero.bgSlide.src,
           },
           tablet: {
             image: 'https://www.grupocva.com/slider/1732_D.jpg',
@@ -222,16 +191,16 @@ export const dellConfig = withBasePathConfig({
       {
         type: 'image-background',
         alt: 'Banner Dell 03',
-        backgroundImage: Banner1.src,
+        backgroundImage: dellAssets.hero.bgPromo.src,
         responsiveBackgroundImage: {
           mobile: {
-            image: Banner1.src,
+            image: dellAssets.hero.bgPromo.src,
           },
           tablet: {
-            image: Banner1.src,
+            image: dellAssets.hero.bgPromo.src,
           },
           desktop: {
-            image: Banner1.src,
+            image: dellAssets.hero.bgPromo.src,
           },
         },
         title: 'Notebook Dell Dc15250 15.6 Ci7\n16 Gb Ram 1tb Ssd W11 Silver',
@@ -243,8 +212,8 @@ export const dellConfig = withBasePathConfig({
       {
         type: 'image-background',
         alt: 'Video Dell 04',
-        backgroundVideo: BannerVideoDell,
-        backgroundVideoPoster: Banner4.src,
+        backgroundVideo: dellAssets.hero.video,
+        backgroundVideoPoster: dellAssets.hero.videoPoster.src,
         buttonHref: '/micrositios/dell/productos',
       },
     ],
@@ -256,79 +225,64 @@ export const dellConfig = withBasePathConfig({
       allProductsHref: '/micrositios/dell/productos',
       items: [
         {
-          image: ProductLaptop.src,
+          image: dellAssets.products[0].src,
           titleProduct: 'Laptop Dell 15 DC15255',
-          // subtitleProduct: '5 Gen 10 (16” AMD)\n\nGeForce RTX',
-          // descriptionTitle: 'Libera el rendimento',
           description: '15.6” Full HD AMD Ryzen 5 7520U, 8 GB, 512GB SSD, Windows 11 Home, Español',
           href: '/micrositios/dell/laptop-dell',
         },
         {
-          image: ProductPortatil.src,
+          image: dellAssets.products[1].src,
           titleProduct: 'Portátil Dell 16 Plus 2 en 1',
-          // subtitleProduct: 'E14 Gen 6\n14” AMD',
-          // descriptionTitle: 'Desempeño mejorado para una\nmayor productividad',
           description:
             'Equipo convertible de 16” con diseño versátil, rendimiento fluido y conectividad lista para trabajo híbrido.',
           href: '/micrositios/dell/productos',
         },
         {
-          image: ProductMouse.src,
+          image: dellAssets.products[2].src,
           titleProduct: 'Mouse inalámbrico Dell WM126',
-          // subtitleProduct: 'Slim 5 Gen 10\n14” AMD',
-          // descriptionTitle: 'Disfruta de la informática sin límites',
+          descriptionTitle: 'Disfruta de la informática sin límites',
           description:
             'Mouse inalámbrico confiable y compacto, ideal para estaciones de trabajo que requieren movilidad y precisión diaria.',
           href: '/micrositios/dell/productos',
         },
         {
-          image: ProductDesktop.src,
+          image: dellAssets.products[3].src,
           titleProduct: 'Desktop Dell Inspiron',
-          // subtitleProduct: 'Slim 5 Gen 10\n14” AMD',
-          // descriptionTitle: 'Disfruta de la informática sin límites',
           description:
             'Desktop pensada para productividad de oficina, colaboración continua y operación estable en jornadas exigentes.',
           href: '/micrositios/dell/productos',
         },
         {
-          image: ProductMonitor.src,
+          image: dellAssets.products[4].src,
           titleProduct: 'Monitor Dell 24',
-          // subtitleProduct: 'Slim 5 Gen 10\n14” AMD',
-          // descriptionTitle: 'Disfruta de la informática sin límites',
           description:
             'Monitor Full HD con gran nitidez y ergonomía para escritorios corporativos, salas de monitoreo o puntos de atención.',
           href: '/micrositios/dell/productos',
         },
         {
-          image: ProductHeadset.src,
+          image: dellAssets.products[5].src,
           titleProduct: 'Diadema Dell Pro',
-          // subtitleProduct: 'Slim 5 Gen 10\n14” AMD',
-          // descriptionTitle: 'Disfruta de la informática sin límites',
           description: 'Audio claro y cómodo para videollamadas, soporte remoto y jornadas de colaboración intensiva.',
           href: '/micrositios/dell/productos',
         },
         {
-          image: ProductHeadset.src,
+          image: dellAssets.products[5].src,
           titleProduct: 'Dock Dell USB-C',
-          // subtitleProduct: 'Slim 5 Gen 10\n14” AMD',
-          // descriptionTitle: 'Disfruta de la informática sin límites',
           description:
             'Expande puertos, energía y conectividad desde una sola base para estaciones de trabajo más ordenadas y eficientes.',
           href: '/micrositios/dell/productos',
         },
         {
-          image: ProductMonitor.src,
+          image: dellAssets.products[4].src,
           titleProduct: 'Monitor Dell UltraSharp 27',
-          // subtitleProduct: 'Slim 5 Gen 10\n14” AMD',
-          // descriptionTitle: 'Disfruta de la informática sin límites',
           description:
             'Pantalla de alta definición para flujos creativos, análisis visual y multitarea con mayor área útil de trabajo.',
           href: '/micrositios/dell/productos',
         },
       ],
       bannerProduct: {
-        banner: BannerProduct.src,
-        // image: BannerProduct.src,
+        banner: dellAssets.banner.product.src,
+        // image: dellAssets.banner.product.src,
         // title: 'Legion',
         // description:
         //   'Glacier White Legion 7i combina un estilo llamativo con la ingeniería de precisión. Hecho de aluminio de grado aeroespacial, es ligero, ultraduradero y más delgado que una moneda de diez centavos—perfecto para estudiantes de STEM en movimiento. Las funciones como una cámara IR de 5 MP con eShutter, los indicadores del modo de rendimiento RGB y la marca grabada con láser llevan la innovación al siguiente nivel.',
@@ -346,25 +300,25 @@ export const dellConfig = withBasePathConfig({
           title: 'Almacenamiento',
           description:
             'Soluciones de almacenamiento escalables para resguardar, administrar y recuperar información crítica con mayor continuidad operativa.',
-          image: Service1.src,
+          image: dellAssets.services[0].src,
         },
         {
           title: 'Servidores',
           description:
             'Infraestructura Dell preparada para cargas empresariales, virtualización y crecimiento sostenido en centros de datos modernos.',
-          image: Service2.src,
+          image: dellAssets.services[1].src,
         },
         {
           title: 'Proyectos',
           description:
             'Acompañamiento para diseñar, integrar e implementar soluciones tecnológicas alineadas con las metas de tu negocio.',
-          image: Service3.src,
+          image: dellAssets.services[2].src,
         },
       ],
     },
     video: {
       enabled: true,
-      url: VideoDell,
+      url: dellAssets.video.promo,
       title: 'Video promocional Dell',
       controls: true,
       autoplay: true,
@@ -374,7 +328,7 @@ export const dellConfig = withBasePathConfig({
     catalogue: {
       sectionTitle: 'Catálogo',
       description: 'Conoce nuestro catálogo',
-      image: CataloguePreview.src,
+      image: dellAssets.banner.catalogue.src,
       imageAlt: 'Catálogo dell',
       cta: 'Solicitar catálogo',
       ctaLink:
@@ -412,12 +366,12 @@ export const dellConfig = withBasePathConfig({
       {
         slug: 'laptop-dell',
         hero: {
-          image: LaptopDellHero.src,
+          image: dellAssets.details.laptopDell.hero.src,
           title: 'LAPTOP DELL G15 5525',
           subtitle: 'DISEÑADA PARA DOMINAR CADA DESAFÍO',
         },
         secondBanner: {
-          image: LaptopDellModels.src,
+          image: dellAssets.details.laptopDell.models.src,
         },
         detailSections: [
           {
@@ -431,7 +385,7 @@ export const dellConfig = withBasePathConfig({
             ],
             media: [
               {
-                src: LaptopDellHighPerformance.src,
+                src: dellAssets.details.laptopDell.highPerformance.src,
                 alt: 'Alto rendimiento Dell G15 5525',
               },
             ],
@@ -445,11 +399,11 @@ export const dellConfig = withBasePathConfig({
             ],
             media: [
               {
-                src: LaptopDellPorts.src,
+                src: dellAssets.details.laptopDell.ports[0].src,
                 alt: 'Puertos y ranuras Dell G15 5525',
               },
               {
-                src: LaptopDellPorts2.src,
+                src: dellAssets.details.laptopDell.ports[1].src,
                 alt: 'Vista adicional de puertos Dell G15 5525',
               },
             ],
@@ -475,7 +429,7 @@ export const dellConfig = withBasePathConfig({
                 ],
                 media: [
                   {
-                    src: LaptopDellEleganceColors.src,
+                    src: dellAssets.details.laptopDell.eleganceColors.src,
                     alt: 'Opciones de color elegantes Dell G15 5525',
                   },
                 ],
@@ -488,13 +442,13 @@ export const dellConfig = withBasePathConfig({
                 ],
                 bottomMedia: [
                   {
-                    src: LaptopDellTechnologyGameBottom.src,
+                    src: dellAssets.details.laptopDell.technologyGameBottom.src,
                     alt: 'Tecnología Game Shift Dell G15 5525',
                   },
                 ],
                 media: [
                   {
-                    src: LaptopDellTechnologyGame.src,
+                    src: dellAssets.details.laptopDell.technologyGame.src,
                     alt: 'Tecnología Game Shift Dell G15 5525',
                   },
                 ],
@@ -560,7 +514,7 @@ export const dellConfig = withBasePathConfig({
     title: 'NOSOTROS',
     description:
       'Dell Technologies fue fundada en 1984 por Michael Dell en Austin, Texas, con la idea innovadora de vender computadoras directamente a los clientes, eliminando intermediarios y ofreciendo equipos personalizados según las necesidades de cada usuario. Con el tiempo, la empresa creció hasta convertirse en uno de los fabricantes de tecnología más importantes del mundo, ampliando su portafolio a laptops, servidores, almacenamiento, soluciones en la nube e infraestructura empresarial. Hoy, Dell Technologies es reconocida por impulsar la transformación digital de empresas y usuarios a través de soluciones tecnológicas confiables e innovadoras.',
-    image: BannerUs.src,
+    image: dellAssets.banner.about.src,
     imageAlt: 'Dell Technologies impulsando la innovación',
     imageHeadline: 'Impulsando la\ninnovación.',
     gridTitle: 'Innovamos contigo,\nimpulsando soluciones\nque transforman ideas\nen resultados.',
@@ -568,9 +522,9 @@ export const dellConfig = withBasePathConfig({
       'Creemos en la innovación como motor de transformación y en las alianzas estratégicas como base del éxito. Nuestro objetivo es ofrecer soluciones integrales que conecten personas, procesos y resultados.',
     video: {
       enabled: true,
-      url: VideoUs,
+      url: dellAssets.video.about,
       title: 'Video institucional Dell',
-      poster: BannerUs.src,
+      poster: dellAssets.banner.about.src,
       autoplay: true,
       muted: true,
       loop: true,
@@ -579,7 +533,7 @@ export const dellConfig = withBasePathConfig({
   },
 
   footer: {
-    logo: LogoFooter.src,
+    logo: dellAssets.logo.footer.src,
     alt: 'Logo Dell',
     description:
       'Explora soluciones Dell enfocadas en productividad, infraestructura y continuidad operativa para impulsar proyectos empresariales con respaldo CVA.',
@@ -619,7 +573,7 @@ export const dellConfig = withBasePathConfig({
 
   popupModal: {
     enabled: true,
-    image: BannerPopup.src,
+    image: dellAssets.banner.popup.src,
     alt: 'Promoción Dell 2026',
     href: '/micrositios/dell/productos',
   },
