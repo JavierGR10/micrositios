@@ -327,6 +327,8 @@ export const lenovoConfig = withBasePathConfig({
         '<p>Descubre en nuestro catálogo la innovación y potencia de Lenovo, diseñada para acompañarte en cada desafío. Encuentra laptops, equipos de escritorio y accesorios con el rendimiento y la calidad que necesitas.</p><br><p>Elige la tecnología ideal <strong>para trabajar, crear y conectar sin límites.</strong></p>',
       image: lenovoAssets.catalogue.src,
       imageAlt: 'Catálogo Lenovo',
+      buttonText: 'Descargar',
+      buttonHref: '/micrositios/lenovo',
     },
 
     events: {
@@ -415,6 +417,18 @@ export const lenovoConfig = withBasePathConfig({
             title: 'Max Q',
             description:
               'Diseñada desde cero para ofrecer la máxima eficiencia y dar un salto masivo en el rendimiento y la duración de la batería',
+          },
+          {
+            image: lenovoAssets.details.legion.features[4].src,
+            title: 'Pantalla Lenovo PureSight OLED para videojuegos',
+            description:
+              'Disfruta juegos AAA de alta fidelidad como nunca antes con la tecnología OLED que ofrece menor latencia, una representación de color impecable y una duración mejorada de la batería',
+          },
+          {
+            image: lenovoAssets.details.legion.features[5].src,
+            title: 'Disfruta de 3 meses de PC Game Pass en dispositivos Lenovo Legion',
+            description:
+              'Juega cientos de juegos para PC, y juegos populares desde el primer día como Avowed, Halo Infinite y Overwatch 2, con tus nuevos dispositivos Lenovo Legion y 3 meses de PC Game Pass, incluyendo EA play. Con nuevos juegos añadidos todo el tiempo, siempre hay algo nuevo para jugar. ',
           },
         ],
       },
