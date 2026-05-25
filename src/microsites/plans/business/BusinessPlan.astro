@@ -102,7 +102,7 @@ const layout = ['L', 'M', 'M', 'M', 'M', 'L', 'S', 'S', 'S', 'L'];
 const classes = {
   L: 'md:col-span-6',
   M: 'md:col-span-3 ',
-  S: 'col-span-6 min-[1100px]:col-span-2',
+  S: 'md:col-span-2 min-[1100px]:col-span-2',
 };
 
 const getProductSlotClass = (index: number) => classes[layout[index] as keyof typeof classes];
@@ -232,10 +232,24 @@ const getProductSlotClass = (index: number) => classes[layout[index] as keyof ty
           <SectionTitle color={primaryColor} class="business-section-title">
             {sections.catalogue.sectionTitle}
           </SectionTitle>
-          <div
-            set:html={sections.catalogue.description}
-            class="font-medium text-base lg:text-[18px] max-w-lg max-md:px-10 md:pl-15"
-          />
+
+          <div class="max-w-lg md:max-w-xl max-md:px-10 md:pl-15">
+            <div set:html={sections.catalogue.description} class="font-medium text-base text-justify lg:text-[18px]" />
+
+            {
+              sections.catalogue.buttonText && sections.catalogue.buttonHref && (
+                <div class="py-20 text-center">
+                  <a
+                    href={sections.catalogue.buttonHref}
+                    class="business-products-toggle self-center px-20!"
+                    style={productsToggleStyle}
+                  >
+                    {sections.catalogue.buttonText}
+                  </a>
+                </div>
+              )
+            }
+          </div>
         </div>
         <img
           src={sections.catalogue.image}
