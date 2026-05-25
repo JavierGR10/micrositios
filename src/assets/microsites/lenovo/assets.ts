@@ -1,8 +1,10 @@
 import LegionBannerSecondary from './details/legion/banner-secondary.png';
-import LegionFeatureMaxQ from './details/legion/feature-max-q.png';
-import LegionFeatureDlss from './details/legion/feature-nvidia-dlss.png';
-import LegionFeatureReflex from './details/legion/feature-nvidia-reflex.png';
-import LegionFeatureRayTracing from './details/legion/feature-ray-tracing.png';
+import Feature4 from './details/legion/feature-max-q.png';
+import Feature1 from './details/legion/feature-nvidia-dlss.png';
+import Feature3 from './details/legion/feature-nvidia-reflex.png';
+import Feature2 from './details/legion/feature-ray-tracing.png';
+import Feature5 from './details/legion/feature-purlight.webp';
+import Feature6 from './details/legion/feature-gamepass.webp';
 import LegionHeroBanner from './details/legion/hero-banner.png';
 import LegionProductMain from './details/legion/product-main.png';
 import BannerFeatured2 from './index/banner-featured-2.png';
@@ -53,7 +55,7 @@ export const lenovoAssets = {
       hero: LegionHeroBanner,
       banner: LegionBannerSecondary,
       product: LegionProductMain,
-      features: [LegionFeatureDlss, LegionFeatureRayTracing, LegionFeatureReflex, LegionFeatureMaxQ],
+      features: [Feature1, Feature2, Feature3, Feature4, Feature5, Feature6],
     },
   },
 } as const;
