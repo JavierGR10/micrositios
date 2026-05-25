@@ -248,6 +248,7 @@ export interface BusinessPopupModalConfig {
   image: string;
   alt: string;
   href: string;
+  sizeContent?: string;
 }
 
 export interface BusinessAboutPageConfig {
