@@ -39,7 +39,7 @@ const analyticsPlan = brandEntry?.plan ?? 'none';
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-is-public={isPublic}>
   <head>
     <script is:inline define:vars={{ analyticsBrand, analyticsPlan, pageType, pathname, href }}>
       window.dataLayer = window.dataLayer || [];
