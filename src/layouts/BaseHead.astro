@@ -14,6 +14,7 @@ interface Props {
   twitterDescription?: string;
   twitterImage?: string;
   twitterImageAlt?: string;
+  isPublic?: boolean;
 }
 
 const ABSOLUTE_URL_PATTERN = /^[a-z][a-z\d+\-.]*:/i;
@@ -54,6 +55,7 @@ const {
   twitterDescription = description,
   twitterImage,
   twitterImageAlt = ogImageAlt,
+  isPublic = false,
 } = Astro.props as Props;
 
 const pageUrl = Astro.url;
@@ -105,7 +107,7 @@ const resolvedTwitterImage = new URL(
 <meta name="twitter:image:alt" content={twitterImageAlt} />
 <link rel="canonical" href={canonicalUrl} />
 
-<script>
+<script define:vars={{ isPublic }}>
   import { checkAuth } from '@/lib/auth';
-  checkAuth();
+  checkAuth(isPublic);
 </script>

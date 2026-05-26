@@ -15,7 +15,7 @@ import { getActiveBrands, getBrandBySlug } from '@/microsites/config/brands';
 import BaseHead from './BaseHead.astro';
 
 const { pathname, href } = Astro.url;
-const { title = 'CVA Mayorista de Tecnología', favicon = '/favicon.png', whatsappUrl } = Astro.props;
+const { title = 'CVA Mayorista de Tecnología', favicon = '/favicon.png', whatsappUrl, isPublic = false } = Astro.props;
 
 const GTM_ID = 'GTM-TRNC7NP7';
 
@@ -64,9 +64,11 @@ const analyticsPlan = brandEntry?.plan ?? 'none';
         f.parentNode.insertBefore(j, f);
       })(window, document, 'script', 'dataLayer', GTM_ID);
     </script>
+
     <BaseHead
       title={title}
       favicon={favicon}
+      isPublic={isPublic}
       twitterTitle="Grupo CVA"
       twitterDescription="Mayorista de tecnologia en Mexico. Comercializamos y distribuimos las mejores marcas de tecnologia en el pais"
     />
