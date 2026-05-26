@@ -1,4 +1,5 @@
-export function checkAuth() {
+export function checkAuth(isPublic = false) {
+  if (isPublic) return true;
   const path = window.location.pathname;
   const base = import.meta.env.BASE_URL;
 
