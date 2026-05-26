@@ -3,7 +3,6 @@ type GSAPStatic = typeof import('gsap').gsap;
 import { animateSplitText, createSplitTextHoverAnimation } from '../utils/gsap';
 
 const PRODUCT_CARD_SELECTOR = '.premium-product-card';
-const PRODUCT_SECTION_SELECTOR = '.premium-products-section';
 
 const getOrderedCards = (cards: HTMLElement[]) => {
   return [...cards].sort((left, right) => {
@@ -158,7 +157,6 @@ const initProductHover = (gsap: GSAPStatic, cards: HTMLElement[]) => {
 
     const imageWrap = card.querySelector<HTMLElement>('.premium-product-card__image-wrap');
     const image = card.querySelector<HTMLElement>('.premium-product-card__image');
-    const cta = card.querySelector<HTMLElement>('.premium-product-card__cta');
     const titlePrimary = card.querySelector<HTMLElement>('.premium-product-card__title-line--primary');
     const titleSecondary = card.querySelector<HTMLElement>('.premium-product-card__title-line--secondary');
     const titleSwap =
