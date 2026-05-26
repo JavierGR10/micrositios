@@ -1,4 +1,6 @@
 ---
+import { checkAuth } from '@/lib/auth';
+
 interface Props {
   title?: string;
   description?: string;
@@ -107,7 +109,10 @@ const resolvedTwitterImage = new URL(
 <meta name="twitter:image:alt" content={twitterImageAlt} />
 <link rel="canonical" href={canonicalUrl} />
 
-<script define:vars={{ isPublic }}>
+<script is:inline define:vars={{ isPublic }}>
+  window.__MICROSITE_PUBLIC__ = isPublic;
+</script>
+<script>
   import { checkAuth } from '@/lib/auth';
-  checkAuth(isPublic);
+  checkAuth((window as any).__MICROSITE_PUBLIC__);
 </script>
