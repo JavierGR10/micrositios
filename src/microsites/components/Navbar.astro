@@ -43,6 +43,7 @@ const cvaLogoLight = withBasePath('/cva_logo_letras_blancas.webp');
 
 <nav
   id="main-navbar"
+  data-entrance
   class={`w-full ${transparent ? 'absolute' : 'sticky'} top-0 left-0 z-50 transition-all duration-300`}
   data-transparent={transparent}
   data-scroll-background={scrollBackground}
@@ -290,6 +291,13 @@ const cvaLogoLight = withBasePath('/cva_logo_letras_blancas.webp');
     </aside>
   </div>
 </nav>
+
+<style is:global>
+  #main-navbar[data-entrance] {
+    opacity: 0;
+    visibility: hidden;
+  }
+</style>
 
 <script>
   import { prefersReducedMotion, setupPlanGsap } from '../plans/utils/gsap';
@@ -654,5 +662,71 @@ const cvaLogoLight = withBasePath('/cva_logo_letras_blancas.webp');
         closeMobileMenu();
       }
     });
+
+    if (!navbar.dataset.navbarAnimated) {
+      navbar.dataset.navbarAnimated = 'true';
+      navbar.removeAttribute('data-entrance');
+
+      const brandLogo = navbar.querySelector('.cursor-pointer img:not(.navbar-cva-logo)');
+      const desktopNavItems = [...(navbar.querySelector('ul.font-medium')?.children ?? [])];
+
+      if (shouldReduceMotion) {
+        gsap?.set([navbar, brandLogo, cvaLogo, divider, ...desktopNavItems].filter(Boolean), { clearProps: 'all' });
+      } else {
+        gsap?.set(navbar, { autoAlpha: 0, y: -30 });
+        gsap?.set(brandLogo, { autoAlpha: 0, y: -15 });
+        gsap?.set(cvaLogo, { autoAlpha: 0, y: -15 });
+        gsap?.set(divider, { autoAlpha: 0, scaleY: 0 });
+
+        gsap?.to(navbar, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        gsap?.to(brandLogo, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          delay: 0.2,
+          clearProps: 'all',
+        });
+
+        gsap?.to(divider, {
+          autoAlpha: 1,
+          scaleY: 1,
+          duration: 0.3,
+          ease: 'power2.out',
+          delay: 0.25,
+          clearProps: 'transform,opacity,visibility',
+          transformOrigin: 'center center',
+        });
+
+        gsap?.to(cvaLogo, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          delay: 0.3,
+          clearProps: 'all',
+        });
+
+        if (desktopNavItems.length) {
+          gsap?.set(desktopNavItems, { autoAlpha: 0, y: -10 });
+          gsap?.to(desktopNavItems, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.4,
+            ease: 'power2.out',
+            stagger: 0.08,
+            delay: 0.15,
+            clearProps: 'all',
+          });
+        }
+      }
+    }
   });
 </script>
