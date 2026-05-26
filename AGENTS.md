@@ -15,17 +15,16 @@
 
 ## Read First
 
-- [README.md](./README.md) for project overview, scripts, and the high-level brand onboarding flow.
-- [src/components/sections/microsites/README.md](./src/components/sections/microsites/README.md) for the current domain status, migration direction, and architectural debt.
+- [src/microsites/README.md](./src/microsites/README.md) for the current domain status, migration direction, and architectural debt.
 - [src/assets/microsites/ASSETS_NAMING_CONVENTION.md](./src/assets/microsites/ASSETS_NAMING_CONVENTION.md) for asset structure and naming rules.
 
 ## Source Of Truth
 
-- `src/components/sections/microsites/config/domain.ts` defines official plan IDs, page IDs, section IDs, and plan capabilities.
-- `src/components/sections/microsites/config/brands.ts` is the central brand registry for `slug`, `plan`, `status`, `configKey`, and `enabledPages`.
-- `src/components/sections/microsites/config/brand-configs.ts` maps registry entries to brand configs and generates detail routes.
-- `src/components/sections/microsites/config/config-by-plan/*.config.ts` contains brand content, assets, navigation, theming, and detail data.
-- `src/components/sections/microsites/plans/` contains renderers and components by plan. Shared building blocks live under `plans/components` and `templates`.
+- `src/microsites/config/domain.ts` defines official plan IDs, page IDs, section IDs, and plan capabilities.
+- `src/microsites/config/brands.ts` is the central brand registry for `slug`, `plan`, `status`, `configKey`, and `enabledPages`.
+- `src/microsites/config/brand-configs.ts` maps registry entries to brand configs and generates detail routes.
+- `src/microsites/config/data/*.config.ts` contains brand content, assets, navigation, theming, and detail data.
+- `src/microsites/plans/` contains renderers and components by plan. Shared building blocks live under `plans/components` and `templates`.
 
 ## Working Rules
 
@@ -64,18 +63,18 @@ Usa `npm run build` como validación por defecto después de cambios en configs,
 
 ## Puntos de control
 
-- Dominio y capacidades por plan: `src/components/sections/microsites/config/domain.ts`
-- Registro central de marcas activas: `src/components/sections/microsites/config/brands.ts`
-- Resolución de configs y `getStaticPaths` de detalle: `src/components/sections/microsites/config/brand-configs.ts`
-- Configuración por marca: `src/components/sections/microsites/config/config-by-plan/*.config.ts`
-- Renderers por plan: `src/components/sections/microsites/plans/*/*Plan.astro`
+- Dominio y capacidades por plan: `src/microsites/config/domain.ts`
+- Registro central de marcas activas: `src/microsites/config/brands.ts`
+- Resolución de configs y `getStaticPaths` de detalle: `src/microsites/config/brand-configs.ts`
+- Configuración por marca: `src/microsites/config/data/*.config.ts`
+- Renderers por plan: `src/microsites/plans/*/*Plan.astro`
 - Rutas de marca: `src/pages/micrositios/*`
 
 Cuando una página de marca solo envuelve un renderer de plan, haz el cambio en la config, en el registro o en el renderer antes de tocar la ruta.
 
 ## Convenciones del proyecto
 
-- Mantén el enfoque config-driven. Para nuevas marcas o cambios de contenido, prioriza `config-by-plan/*.config.ts` y `brands.ts`.
+- Mantén el enfoque config-driven. Para nuevas marcas o cambios de contenido, prioriza `data/*.config.ts` y `brands.ts`.
 - El único identificador oficial del plan premium es `premium`. No reintroduzcas `premier`.
 - Mantén sincronizados `PLAN_CAPABILITIES`, `enabledPages` del registro y las secciones realmente disponibles en la config de la marca.
 - Las rutas de detalle dependen de `productDetails` y de `enabledPages`. Slugs faltantes o inconsistentes rompen el build.
@@ -87,7 +86,7 @@ Cuando una página de marca solo envuelve un renderer de plan, haz el cambio en 
 ## Flujo recomendado
 
 1. Identifica la marca y el plan en `brands.ts`.
-2. Revisa la config de la marca en `config-by-plan/`.
+2. Revisa la config de la marca en `data/`.
 3. Si el cambio afecta capacidades o páginas disponibles, ajusta también `domain.ts` y el registro.
 4. Si el cambio es de render, modifica el renderer del plan o el componente compartido más cercano.
 5. Ejecuta `npm run build`.
@@ -95,6 +94,6 @@ Cuando una página de marca solo envuelve un renderer de plan, haz el cambio en 
 ## Documentación existente
 
 - Resumen del proyecto: [README.md](README.md)
-- Estado técnico y deuda del módulo de micrositios: [src/components/sections/microsites/README.md](src/components/sections/microsites/README.md)
+- Estado técnico y deuda del módulo de micrositios: [src/microsites/README.md](src/microsites/README.md)
 
 No dupliques estas guías dentro de nuevas instrucciones. Enlázalas cuando necesites más detalle.
