@@ -14,9 +14,10 @@ import type { PremiumMicrositeConfig } from './types';
 
 interface Props {
   config: PremiumMicrositeConfig;
+  isPublic?: boolean;
 }
 
-const { config } = Astro.props as Props;
+const { config, isPublic } = Astro.props as Props;
 
 const { brand, meta, branding, navigation, sections, footer, popupModal, contact } = config;
 const { products, services, catalogue, events } = sections;
@@ -30,6 +31,7 @@ const resolvedTheme = resolvePremiumTheme(branding.theme);
   description={meta.description}
   favicon={meta.favicon}
   whatsappUrl={contact?.whatsapp}
+  isPublic={isPublic}
 >
   <div class="premium-plan" style={resolvedTheme.cssVars}>
     {popupModal?.enabled && <PopupModal popupModal={popupModal} theme={branding.theme.popup} />}

@@ -23,9 +23,10 @@ import Footer from './components/Footer.astro';
 
 interface Props {
   config: BusinessMicrositeConfig;
+  isPublic?: boolean;
 }
 
-const { config } = Astro.props;
+const { config, isPublic } = Astro.props;
 
 const { brand, meta, branding, navigation, sections, footer, popupModal, contact } = config;
 
@@ -113,6 +114,7 @@ const getProductSlotClass = (index: number) => classes[layout[index] as keyof ty
   description={meta.description}
   favicon={meta.favicon}
   whatsappUrl={contact?.whatsapp}
+  isPublic={isPublic}
 >
   <div class="business-plan" style={businessCssVars}>
     {

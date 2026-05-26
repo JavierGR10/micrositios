@@ -10,9 +10,10 @@ import Navbar from '@/microsites/components/Navbar.astro';
 
 interface Props {
   config: ProfessionalMicrositeConfig;
+  isPublic?: boolean;
 }
 
-const { config } = Astro.props;
+const { config, isPublic } = Astro.props;
 
 // Desestructuración del objeto de configuración
 const { brand, meta, branding, navigation, sections, contact } = config;
@@ -23,6 +24,7 @@ const { brand, meta, branding, navigation, sections, contact } = config;
   description={meta.description}
   favicon={meta.favicon}
   whatsappUrl={contact?.whatsapp}
+  isPublic={isPublic}
 >
   <Navbar logo={branding.logos.header} basePath={navigation.basePath} items={navigation.items} />
 
