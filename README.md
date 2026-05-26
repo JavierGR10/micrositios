@@ -38,10 +38,10 @@ graph TD
     C --> D[Renderers e Layouts - plans/]
 ```
 
-1. **Domain & Capabilities (`src/components/sections/microsites/config/domain.ts`)**: Define las reglas de juego globales. Qué páginas y secciones son obligatorias u opcionales según el plan contratado (`professional`, `business`, `premium`).
-2. **Registro Central de Marcas (`src/components/sections/microsites/config/brands.ts`)**: El catálogo activo de marcas publicadas. Define el plan de la marca, su slug, estado (`draft`/`active`/`archived`), y las páginas habilitadas en navegación (`enabledPages`).
-3. **Contenido de Marca (`src/components/sections/microsites/config/config-by-plan/*.config.ts`)**: El contenido crudo (textos, sliders, imágenes, especificaciones, y tokens de diseño) estructurado según el tipo del plan correspondiente.
-4. **Renderers de Plan (`src/components/sections/microsites/plans/`)**: Los componentes Astro que leen la configuración y renderizan el DOM. Cada plan posee su propio renderizador principal (`ProfessionalPlan.astro`, `BusinessPlan.astro`, `PremiumPlan.astro`) reutilizando bloques de construcción compartidos.
+1. **Domain & Capabilities (`src/microsites/config/domain.ts`)**: Define las reglas de juego globales. Qué páginas y secciones son obligatorias u opcionales según el plan contratado (`professional`, `business`, `premium`).
+2. **Registro Central de Marcas (`src/microsites/config/brands.ts`)**: El catálogo activo de marcas publicadas. Define el plan de la marca, su slug, estado (`draft`/`active`/`archived`), y las páginas habilitadas en navegación (`enabledPages`).
+3. **Contenido de Marca (`src/microsites/config/data/*.config.ts`)**: El contenido crudo (textos, sliders, imágenes, especificaciones, y tokens de diseño) estructurado según el tipo del plan correspondiente.
+4. **Renderers de Plan (`src/microsites/plans/`)**: Los componentes Astro que leen la configuración y renderizan el DOM. Cada plan posee su propio renderizador principal (`ProfessionalPlan.astro`, `BusinessPlan.astro`, `PremiumPlan.astro`) reutilizando bloques de construcción compartidos.
 
 ---
 
@@ -52,9 +52,9 @@ El repositorio soporta oficialmente tres planes. A continuación, se detalla qu�
 | Característica / Capacidad                 |             `professional`             |                     `business`                      |                            `premium`                            |
 | :----------------------------------------- | :------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------------------: |
 | **Páginas Obligatorias**                   |                 `home`                 |                       `home`                        |                             `home`                              |
-| **Páginas Opcionales**                     |                `detail`                |                `detail`, `catalogue`                |           `detail`, `products`, `about`, `catalogue`            |
-| **Secciones Obligatorias**                 | `hero`, `services`, `events`, `footer` | `hero`, `products`, `catalogue`, `events`, `footer` | `hero`, `products`, `services`, `catalogue`, `events`, `footer` |
-| **Secciones Opcionales**                   |                Ninguna                 |          `popup`, `video`, `cta`, `social`          |           `popup`, `video`, `cta`, `social`, `about`            |
+| **Páginas Opcionales**                     |                `detail`                |          `detail`, `about`, `catalogue`             |           `detail`, `products`, `about`, `catalogue`            |
+| **Secciones Obligatorias**                 |       `hero`, `events`, `footer`       | `hero`, `products`, `catalogue`, `events`, `footer` | `hero`, `products`, `services`, `catalogue`, `events`, `footer` |
+| **Secciones Opcionales**                   |      `products`, `services`            |  `video`, `services`, `cta`, `social`, `popup`     |           `popup`, `video`, `cta`, `social`, `about`            |
 | **Detalle de Producto (`productDetails`)** |                   Sí                   |                         Sí                          |                               Sí                                |
 | **Página "Nosotros" dedicada**             |                   No                   |                         Sí                          |                               Sí                                |
 | **Página "Productos" dedicada**            |                   No                   |                         No                          |                               Sí                                |
@@ -102,11 +102,11 @@ Sube los recursos gráficos en `src/assets/microsites/{marca}/` respetando las r
 
 ### Paso 2: Crear el Archivo de Configuración
 
-Crea un archivo `{marca}.config.ts` dentro de `src/components/sections/microsites/config/config-by-plan/` exportando la configuración correspondiente. Ejemplo para un plan Business:
+Crea un archivo `{marca}.config.ts` dentro de `src/microsites/config/data/` exportando la configuración correspondiente. Ejemplo para un plan Business:
 
 ```typescript
-import type { BusinessMicrositeConfig } from '@/components/sections/microsites/plans/business/types';
-import { withBasePathConfig } from '@/components/sections/microsites/config/path-utils';
+import type { BusinessMicrositeConfig } from '@/microsites/plans/business/types';
+import { withBasePathConfig } from '@/microsites/config/path-utils';
 import LogoHeader from '@/assets/microsites/mi-marca/logos/logo-header.png';
 
 export const miMarcaConfig = withBasePathConfig({
@@ -123,8 +123,8 @@ export const miMarcaConfig = withBasePathConfig({
 
 ### Paso 3: Registrar la Marca en el Índice Central
 
-1. Abre `src/components/sections/microsites/config/brand-configs.ts`, importa el nuevo archivo de configuración y regístrala en el objeto `BRAND_CONFIGS`.
-2. Abre `src/components/sections/microsites/config/brands.ts` y añade la marca en `BRAND_REGISTRY` especificando sus páginas habilitadas:
+1. Abre `src/microsites/config/brand-configs.ts`, importa el nuevo archivo de configuración y regístrala en el objeto `BRAND_CONFIGS`.
+2. Abre `src/microsites/config/brands.ts` y añade la marca en `BRAND_REGISTRY` especificando sus páginas habilitadas:
 
 ```typescript
 mi-marca: {
@@ -145,8 +145,8 @@ Crea la carpeta de rutas física `src/pages/micrositios/{marca}/`. Los archivos 
 - **`index.astro` (Home de la Marca)**:
   ```astro
   ---
-  import BusinessPlan from '@/components/sections/microsites/plans/business/BusinessPlan.astro';
-  import { miMarcaConfig } from '../../../components/sections/microsites/config/config-by-plan/mi-marca.config';
+  import BusinessPlan from '@/microsites/plans/business/BusinessPlan.astro';
+  import { miMarcaConfig } from '../../microsites/config/data/mi-marca.config';
   ---
   <BusinessPlan config={miMarcaConfig} />
   ```
@@ -154,8 +154,8 @@ Crea la carpeta de rutas física `src/pages/micrositios/{marca}/`. Los archivos 
 
   ```astro
   ---
-  import { getBrandDetailStaticPaths } from '@/components/sections/microsites/config/brand-configs';
-  import { miMarcaConfig } from '../../../components/sections/microsites/config/config-by-plan/mi-marca.config';
+  import { getBrandDetailStaticPaths } from '@/microsites/config/brand-configs';
+  import { miMarcaConfig } from '../../microsites/config/data/mi-marca.config';
   import ProductDetailRenderer from '...'; // Renderer de detalles correspondiente al plan
 
   export async function getStaticPaths() {
@@ -205,7 +205,7 @@ Los planes soportan imágenes responsive para banners de hero y carousel sin rom
 2. `tablet` para `min-width: 775px`
 3. `mobile` como imagen base
 
-El shape compartido vive en `src/components/sections/microsites/plans/shared.types.ts`.
+El shape compartido vive en `src/microsites/config/shared.types.ts`.
 
 ```typescript
 responsiveImage: {
@@ -338,6 +338,71 @@ Para heroes tipo `image-background`, la variante responsive se declara con `resp
 - `tablet` y `desktop` son opcionales.
 - El `alt` por variante es opcional; si no existe, el render cae al `alt` o texto base disponible.
 - En `business` y `premium`, la miniatura del slider y la imagen principal reutilizan el mismo `responsiveImage`.
+
+---
+
+## 🚀 Publicación a Producción (sitio público sin auth)
+
+Cuando un plan ha sido desarrollado y validado como demo (`/planes/micrositios/{marca}`), puede publicarse como sitio público independiente sin requerir autenticación.
+
+### Mecanismo
+
+Se crean **wrapper pages** en `src/pages/{marca}/` que:
+
+1. **Transforman las rutas internas** del config (`/micrositios/{marca}/...` → `/{marca}/...`) mediante `toPublicConfig()`
+2. **Desactivan el auth** pasando `isPublic={true}` al layout
+
+### `toPublicConfig(config, newPrefix, oldPrefix)`
+
+Recorre recursivamente el config de marca y reemplaza en todos los strings el prefijo `oldPrefix` por `newPrefix`. Esto hace que los links de navegación, botones y `basePath` apunten a la URL pública en lugar de a la demo.
+
+**Ubicación**: `src/microsites/config/public-utils.ts`
+
+### Archivos necesarios por marca pública
+
+| Archivo | Propósito |
+|---|---|
+| `src/pages/{marca}/index.astro` | Home |
+| `src/pages/{marca}/[details].astro` | Detalles de producto |
+| `src/pages/{marca}/nosotros.astro` | Página Nosotros (si aplica) |
+| `src/pages/{marca}/productos.astro` | Página Productos (si aplica) |
+
+### Ejemplo: Dell como sitio público
+
+```astro
+---
+// src/pages/dell/index.astro
+import PremiumPlan from '@/microsites/plans/premium/PremiumPlan.astro';
+import { dellConfig } from '../../microsites/config/data/dell.config';
+import { toPublicConfig } from '@/microsites/config/public-utils';
+
+const config = toPublicConfig(dellConfig, '/dell', '/micrositios/dell');
+---
+<PremiumPlan config={config} isPublic={true} />
+```
+
+### URLs resultantes
+
+| Demo (con auth) | Producción (público) |
+|---|---|
+| `/planes/micrositios/dell` | `/dell` |
+| `/planes/micrositios/dell/laptop-dell` | `/dell/laptop-dell` |
+| `/planes/login` | — |
+| `/planes/` (landing) | `/` (landing) |
+
+### Lo que NO cambia
+
+- `astro.config.mjs` (sigue con `base: '/planes'`)
+- Archivos de configuración de marca (`data/*.config.ts`)
+- Registro central (`brands.ts`, `domain.ts`)
+- Demo existente en `/planes/micrositios/{marca}`
+
+### Paso a paso para publicar una marca
+
+1. Crear carpeta `src/pages/{marca}/`
+2. Copiar los wrappers del ejemplo de Dell adaptando `newPrefix` y `oldPrefix`
+3. Ejecutar `npm run build`
+4. Verificar rutas generadas en `dist/{marca}/`
 
 ---
 
