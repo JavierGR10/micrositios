@@ -1,0 +1,9 @@
+---
+import PremiumPlan from '@/microsites/plans/premium/PremiumPlan.astro';
+import { toPublicConfig } from '@/microsites/config/public-utils';
+import { dellConfig } from '@/microsites/config/data/dell.config';
+
+const config = toPublicConfig(dellConfig, '/test-produccion/dell', '/micrositios/dell');
+---
+
+<PremiumPlan config={config} isPublic={true} />
