@@ -82,7 +82,7 @@ export interface ProfessionalEventsSectionConfig {
 
 export interface ProfessionalSectionsConfig {
   hero: ProfessionalHeroSectionConfig;
-  products: ProfessionalProductsSectionConfig;
+  products?: ProfessionalProductsSectionConfig;
   services?: ProfessionalServicesSectionConfig;
   events: ProfessionalEventsSectionConfig;
 }
